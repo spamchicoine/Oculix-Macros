@@ -144,7 +144,6 @@ def Dungeon_Entrance(icon):    # Handle setting flags and states to exit Clear_D
 
     if not Dungeon_Entered:
         icon.highlight(1).click()
-        #Dungeon_Entered = True
         
     else:
         Region_Clear = True

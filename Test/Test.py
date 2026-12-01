@@ -1,122 +1,132 @@
-Regions = ["Region_0.png", "Region_1.png", "Region_2.png", "Region_3.png", "Region_4.png"]
+
+#from Utilities.Utilities import *
+
+
+
+Regions = ["Region_0", "Region_1", "Region_2", "Region_3", "Region_4"]
 
 Region_Offset = [[-20, 50], [0, 30], [-35, -20], [35, -20], [0, 0]]
 
-Ore_Deposits  = ["Ore_Deposit_0.png", None, "Ore_Deposit_1.png", "Ore_Deposit_1.png", None]
+Ore_Deposits  = ["Ore_Deposit_0", None, "Ore_Deposit_1", "Ore_Deposit_1", None]
 
 Ore_Offset = [[200, 160], None, [60, 200], [275, 205], None]    #Offset from corner of Region to ore location
 
-States = ["Stay_Inn", "GOTO_Ghost_Castle", "GOTO_Northern_Hollow", "Clearing_Dungeon"]    #Possible States
-State = States[0] # Starting state
+Objectives = ["Stay_Inn", "GOTO_Ghost_Castle", "GOTO_Northern_Hollow", "Clearing_Dungeon"]    #Possible States
+Objective = Objectives[0] # Starting state
 
-In_NH = False
-In_GC = False
+State_Completed = {"NH": False, "GC": False}
 
-def New_GOTO_NH():
-    global State
-    global In_NH
+In_Location = {"NH": False, "GC": False}
 
-    print("Going to NH")
+Targets = {"NH": "Northern_Hollow_Icon"}
+
+GOTO_NH_Triggers = ["Retry_icon"]
+
+
+def GOTO(Location):
+    global Targets
+    global State_Completed
+
+    print("Going to", Location)
+
+    State_Loop(Location)
+
+
+def State_Loop(Location):
+
     
-    In_NH = False
-    while not In_NH:    # Iterate over possible scenarios and respond accordingly with the respective function
-        for j, (func, args) in GOTO_NH.items():
-            Settings.MinSimilarity = 0.8
-            icon = s.exists(j,0)
+    
+    State_Completed[Location] = False
+
+    while not State_Completed[Location]:    # Iterate over possible scenarios and respond accordingly with the respective function
+        
+        for trig, (func, args) in items:
+            #Settings.MinSimilarity = 0.8
+            icon = s.exists(trig+".png",0)
+
             if icon != None:    # Check if scenario is present
                 icon.highlight(1)
-                print("Found",j)
-                func(*args(jcon=icon, target = "Northern_Hollow_Icon.png"))     # *args handles passes in an abritrary number of arguments to abritrary functions
+                print("Found",trig)
+                func(*args(jcon=icon, location = Location))     # *args passes in an abritrary number of arguments to abritrary functions
                 
     return
 
-def At_NH():    # Handle setting flags and states to exit GOTO_Northern_Hollow()
-    print("In Northern Hollow")
-    global In_NH
-    
-    In_NH = True
+def At_Location(Location):
+    print("In", Location)
+    global In_Location
+
+    In_Location[Location] = True
     return
 
-def At_GC():    # Handle setting flags and states to exit GOTO_Ghost_Castle()
-    print("In Ghost Castle")
-    global In_GC
-    
-    In_GC = True
+def Network_Retry(**kwargs):
+    print("retrying network connection")
     return
 
-def New_GOTO_GC():
-    global State
-    global In_GC
-
-    print("Going to GC")
-    
-    In_GC = False
-    while not In_GC:    # Iterate over possible scenarios and respond accordingly with the respective function
-        for j, (func, args) in GOTO_GC.items():
-            Settings.MinSimilarity = 0.8
-            icon = s.exists(j,0)
-            if icon != None:    # Check if scenario is present
-                icon.highlight(1)
-                print("Found",j)
-                func(*args(jcon=icon, target = "Ghost_Castle_Icon.png"))     # *args handles passes in an abritrary number of arguments to abritrary functions
-    
+def In_Dungeon(**Kwargs):
+    print("In Dungeon")
     return
 
-# Possible scenarios when clearing dungeon
-Clearing_Dungeon = {"Retry_icon.png" : (Network_Retry, lambda **kwargs: ()),    # **kwargs using get to pass specific args to the function
-        "In_Dungeon_Icon.png" : (In_Dungeon, lambda **kwargs: ()),
-        "Map_Open_Icon.png" : (Nav_Map, lambda **kwargs: (kwargs.get("o"),)),
-        "Open_Chest_Icon.png" : (click, lambda **kwargs: (kwargs.get("jcon"),)),
-        "Yuzu_Icon.png" : (click, lambda **kwargs: (kwargs.get("jcon"),)),
-        "Chest_Trapped_Icon.png" : (Disarm_Chest, lambda **kwargs: ()),
-        "Ghost_Castle_Entrance_Icon.png": (Dungeon_Entrance, lambda **kwargs: (kwargs.get("jcon"),)),
-        "You_Received.png": (Check_Recieved, lambda **kwargs: (kwargs.get("jcon"),)),
-        "Defend_Icon.png": (Auto_Battle, lambda **kwargs: (kwargs.get("jcon"),))}
+def Nav_Map(**kwargs):
+    print("Navigating Map")
+    return
 
-# Possible scenarios when going to Northern Hollow
-GOTO_NH = {"Retry_icon.png" : (Network_Retry, lambda **kwargs: ()),    # **kwargs using get to pass specific args to the function
-        "Open_World_Map_Icon.png": (Open_World_Map, lambda **kwargs: (kwargs.get("jcon"),)),
-        "Zoom_In_Icon.png": (GOTO_World_Map_Target, lambda **kwargs: (kwargs.get("target"),)),
-        "Inn_Icon.png": (At_NH, lambda **kwargs: ())}
+def click(**kwargs):
+    print("click")
+    return
 
-GOTO_GC = {"Retry_icon.png" : (Network_Retry, lambda **kwargs: ()),    # **kwargs using get to pass specific args to the function
-        "Ghost_Castle_Entrance_Icon.png": (At_GC, lambda **kwargs: ()),
-        "Zoom_In_Icon.png": (GOTO_World_Map_Target, lambda **kwargs: (kwargs.get("target"),)),
-        "World_Map_icon.png": (Open_World_Map, lambda **kwargs: (kwargs.get("jcon"),))}
+Triggers = {
 
-Stay_Inn = {"Retry_icon.png" : (Network_Retry, lambda **kwargs: ()),    # **kwargs using get to pass specific args to the function
-        "Inn_Icon.png": (At_Inn, lambda **kwargs: (kwargs.get("jcon"),)),
-        "Inn_Stay_Icon.png": (Inn_Menu, lambda **kwargs: (kwargs.get("jcon"),)),
-        "Inn_Eco_Room_icon.png": (click, lambda **kwargs: (kwargs.get("jcon"),)),
-        "OK_icon.png": (click, lambda **kwargs: (kwargs.get("jcon"),)),
-        "Refilled_Icon.png": (Staying_Inn, lambda **kwargs: (kwargs.get("jcon"),)),
-        "Was_Learned_Icon.png": (click, lambda **kwargs: (kwargs.get("jcon"),)),
-        "Close_lvl_up.png": (click, lambda **kwargs: (kwargs.get("jcon"),)),
-        "Level_Up_Next_Icon.png": (click, lambda **kwargs: (kwargs.get("jcon"),))}
+        # Generic triggers
+        "Retry_icon" : Network_Retry,    # **kwargs using get to pass specific args to the function
 
-#Settings.MinSimilarity = 0.7
-#icon = s.wait("Defend_Icon.png",d)
-#icon.highlight(1)
+        # Generic Dungeon triggers
+        "In_Dungeon_Icon" : In_Dungeon,
+        "Map_Open_Icon" : Nav_Map,
+        "Open_Chest_Icon" : click,
+        "Yuzu_Icon" : click,        # Chest opener
+        "Chest_Trapped_Icon" : Disarm_Chest,
+        "Defend_Icon": Auto_Battle,
 
-flag = True
+        # Ghost castle specific
+        "Ghost_Castle_Entrance_Icon": (Dungeon_Entrance, lambda **kwargs: (kwargs.get("jcon"),)),
+        "You_Received": (Check_Recieved, lambda **kwargs: (kwargs.get("jcon"),)),
+
+        # Generic map triggers
+        "Open_World_Map_Icon": (Open_World_Map, lambda **kwargs: (kwargs.get("jcon"),)),
+        "Zoom_In_Icon": (GOTO_World_Map_Target, lambda **kwargs: (kwargs.get("target"),)),
+        "World_Map_icon": (Open_World_Map, lambda **kwargs: (kwargs.get("jcon"),)),
+
+        # Generic location triggers
+        "Inn_Icon": (At_Inn, lambda **kwargs: (kwargs.get("jcon"),)),
+        "Inn_Stay_Icon": (Inn_Menu, lambda **kwargs: (kwargs.get("jcon"),)),
+        "Inn_Eco_Room_icon": (click, lambda **kwargs: (kwargs.get("jcon"),)),
+        "OK_icon": (click, lambda **kwargs: (kwargs.get("jcon"),)),
+        "Refilled_Icon": (Staying_Inn, lambda **kwargs: (kwargs.get("jcon"),)),
+        "Was_Learned_Icon": (click, lambda **kwargs: (kwargs.get("jcon"),)),
+        "Close_lvl_up": (click, lambda **kwargs: (kwargs.get("jcon"),)),
+        "Level_Up_Next_Icon": (click, lambda **kwargs: (kwargs.get("jcon"),))}
+
+
+
+flag = False
 while flag:
-    if State == States[0]:    # Stay at inn
+    if State == Objectives[0]:    # Stay at inn
         GOTO_Stay_Inn()
-        State = States[1]
+        State = Objective[1]
         
-    elif State == States[1]:    # GOTO Ghost Castle
-        New_GOTO_GC()
-        State = States[3]
+    elif State == Objectives[1]:    # GOTO Ghost Castle
+        GOTO_GC()
+        State = Objective[3]
 
-    elif State == States[2]:    # GOTO Northern Hollow
-        New_GOTO_NH()
-        State = States[0]
+    elif State == Objectives[2]:    # GOTO Northern Hollow
+        GOTO_NH()
+        State = Objective[0]
         
-    elif State == States[3]:    # Clearing dungeon
-        Clear_Dungeon()
-        Clear_Dungeon()
-        Clear_Dungeon()
-        State = States[2]
+    elif State == Objectives[3]:    # Clearing dungeon
+        for i in range(3):
+            Clear_Dungeon()
+        
+        State = Objective[2]
 
     else:
         print("State not found")

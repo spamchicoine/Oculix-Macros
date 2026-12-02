@@ -2,7 +2,7 @@
 import time
 
 
-#s = Screen(0)
+s = Screen(0)
 m = False
 
 Set_Sheli = False
@@ -34,7 +34,6 @@ class Goal:
 
             print(trig, All_Triggers[trig])
 
-            '''
             Settings.MinSimilarity = 0.8
             self.icon = s.exists(trig+".png",0)
 
@@ -43,19 +42,19 @@ class Goal:
                 print("Found", trig)
 
                 All_Triggers[trig](self)
-            ''' 
+            
                 
         return
 
     def Network_Retry(self):
         print("Retrying network connection")
-        '''
+        
         self.icon = s.exists("Retry_icon.png",1)
         while self.icon != None:
             self.icon.highlight(1).click()
             time.sleep(2)
             icon = s.exists("Retry_icon.png", 1)
-        '''
+        
         print("Disconnect cleared")
         return
 
@@ -78,7 +77,7 @@ class Goal:
 
     def Inn_Menu(self):
         print("Inn Menu")
-        '''
+        
         if self.Stayed_Inn:
             print("Exit Inn Menu")
             self.icon = s.exists("Inn_Exit_icon.png", 2)
@@ -88,7 +87,7 @@ class Goal:
         else:
             print("Staying Inn")
             self.icon.highlight(1).click()
-        '''
+        
         return
 
     def Staying_Inn(self):
@@ -129,7 +128,7 @@ class Goto_Goal(Goal):
     
     def Nav_World_Map(self):
         print("Going to world map target")
-        '''
+        
         self.icon = s.exists(self.World_Map_Target, 2)
 
         if self.icon != None:
@@ -139,7 +138,7 @@ class Goto_Goal(Goal):
         else:
             print("Exiting World Map")
             s.click(Location(m*s.x+1190, 1040-100*m))    # Location of exit button used because it could be obscured by game cursor
-        '''
+        
         return
         
 
@@ -165,7 +164,7 @@ class Zone_Goal(Goal):
         return
     
     def In_Zone(self):
-        '''
+        
         Settings.MinSimilarity = 0.9    
         In_Dungeon = False
             
@@ -186,23 +185,23 @@ class Zone_Goal(Goal):
                 
         print("In Dungeon", In_Dungeon)
         Settings.MinSimilarity = 0.8
-        '''
+        
         print("In Zone")
 
         return
 
     def Open_Map(self):
         print("Opening map")
-        '''
+        
         Settings.MoveMouseDelay = 0
         click(Location(self.icon.x, self.icon.y - 100))
         time.sleep(1)
             
-        Settings.MoveMouseDelay = 0.3'''
+        Settings.MoveMouseDelay = 0.3
         return
 
     def Nav_Zone_Map(self):
-        '''
+        
         Settings.MinSimilarity = 0.7
         print("Checking for region", self.Current_Region)
         Reg = s.exists(self.Current_Region.Region_Icon, 2)
@@ -257,14 +256,14 @@ class Zone_Goal(Goal):
     
                 else:
                     print("No ore deposit")
-                '''
+                
                        
         return
     
     def Check_Ore(self):
         print("Checking for ore deposits")
         Deposit_Cleared = False
-        '''
+        
         while True:
     
             Settings.MinSimilarity = 0.8
@@ -287,34 +286,34 @@ class Zone_Goal(Goal):
                 icon = s.exists("You_Received.png",d)
                 if icon != None:
                     self.Check_Received()
-        '''
+        
         return Deposit_Cleared
 
     def Check_Received(self):
         print("Checking received")
-        '''
+        
         self.icon.highlight(1).click()
         self.icon = s.exists("Pickaxe_Broken.png",3)
         if self.icon != None:
             time.sleep(3)
-        '''
+        
         return
 
     def Check_Chest(self):
         print("Checking Chest")
-        '''
+        
         Settings.MinSimilarity = 0.8
         
         self.icon = s.exists("Open_Chest_Icon.png",d*4)
         if self.icon != None:
             self.icon.highlight(1).click()
             print("Found Chest")
-        '''
+        
         return
 
     def Clear_Chest_Fear(self):
         print("Clearing Chest Fear")
-        '''
+        
         Settings.MinSimilarity = 0.9
         self.Afraid_of_Traps_icon.highlight(1)
         s.wait("MC_icon.png", d).highlight(1).click()    # Open MC char menu
@@ -329,12 +328,12 @@ class Zone_Goal(Goal):
             s.click(Location(Paid_Gem_icon.x + 30, Paid_Gem_icon.y + 450))    # Close MC char menu
 
         Settings.MinSimilarity = 0.8
-        '''
+        
         return
 
     def Disarm_Chest(self):
         print("Disarming Chest")
-        '''
+        
         Settings.WaitScanRate = 30
         Settings.MinSimilarity = 0.9
         Settings.MoveMouseDelay = 0
@@ -457,7 +456,7 @@ class Zone_Goal(Goal):
         time.sleep(0.2)
         s.click(Location(1250, 750))
         time.sleep(1)
-        '''
+        
     
         return
 

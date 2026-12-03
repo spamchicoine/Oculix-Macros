@@ -1,14 +1,15 @@
 
 import time
 
-
-s = Screen(0)
-m = False
+s = Screen(1)
+m = True
 
 Set_Sheli = False
-Sheli_Order = 1
+Sheli_Order = 2
+d = 10
+Stop_Distance = 0
 
-class Goal:
+class Goal(object):
 
     def __init__(self, Triggers):
         self.icon = None
@@ -18,6 +19,7 @@ class Goal:
 
     def Loop(self):
         self.Goal_Completed = False
+        self.Stayed_Inn = False
 
         while not self.Goal_Completed:    # Iterate over possible scenarios and respond accordingly with the respective function
             self.State_Loop()
@@ -30,20 +32,20 @@ class Goal:
         
         for trig in self.Triggers:
 
-            time.sleep(1)
-
-            print(trig, All_Triggers[trig])
-
             Settings.MinSimilarity = 0.8
             self.icon = s.exists(trig+".png",0)
 
-            if self.icon != None:    # Check if scenario is present
+            if self.icon is not None:    # Check if scenario is present
                 self.icon.highlight(1)
                 print("Found", trig)
 
                 All_Triggers[trig](self)
             
                 
+        return
+
+    def Safe_Click(self):
+        click(self.icon)
         return
 
     def Network_Retry(self):
@@ -58,20 +60,15 @@ class Goal:
         print("Disconnect cleared")
         return
 
-    def click(self):
-        print("click")
-        return
-
     def At_Inn(self):
         
-
         if self.Stayed_Inn:
             print("Exited Inn")
             self.Goal_Completed = True
 
         else:
             print("Enter Inn")
-            #self.icon.highlight(1).click()
+            self.icon.highlight(1).click()
         
         return
 
@@ -81,7 +78,7 @@ class Goal:
         if self.Stayed_Inn:
             print("Exit Inn Menu")
             self.icon = s.exists("Inn_Exit_icon.png", 2)
-            if self.icon != None:
+            if self.icon is not None:
                 self.icon.highlight(1).click()
                         
         else:
@@ -92,13 +89,14 @@ class Goal:
 
     def Staying_Inn(self):
         self.Stayed_Inn = True
+        self.icon.click()
         print("Staying in Inn")
         return
 
 class Goto_Goal(Goal):
 
-    def __init__(self, Triggers = [], World_Map_Target = None, Destination = None):
-        super().__init__(Triggers)
+    def __init__(self, Triggers = None, World_Map_Target = None, Destination = None):
+        super(Goto_Goal, self).__init__(Triggers)
         self.World_Map_Target = World_Map_Target
         self.Destination = Destination
 
@@ -110,6 +108,7 @@ class Goto_Goal(Goal):
             self.Goal_Completed = True
 
         else:
+            self.icon.click()
             print("At Wrong Location")
 
         return
@@ -144,14 +143,16 @@ class Goto_Goal(Goal):
 
 class Zone_Goal(Goal):
 
-    def __init__(self, Triggers = [], Regions = []):
-        super().__init__(Triggers)
+    def __init__(self, Triggers = None, Regions = None):
+        super(Zone_Goal, self).__init__(Triggers)
         self.Regions = Regions
         self.Region_Clear = False
         self.Entered_Zone = False
         self.MC_Map_Icons = ["MC_Map_Icon_0", "MC_Map_Icon_1", "MC_Map_Icon_2", "MC_Map_Icon_3"]
 
     def Loop(self):
+        self.Entered_Zone = False
+        
         for reg in self.Regions:    # Iterate over distinct regions within the dungeon
             self.Region_Clear = False
             self.Current_Region = reg
@@ -229,29 +230,29 @@ class Zone_Goal(Goal):
                     if self.icon != None:
                         self.icon.highlight(1)
                         
-                        if self.icon.contains(Location(Reg.getCenter().x + self.Current_Region.Region_Offset[0], Reg.getCenter().y + self.Current_Region.Region_Offset[1])):
+                        if self.icon.contains(Location(Reg.getCenter().x + self.Current_Region.Region_Offsets[0], Reg.getCenter().y + self.Current_Region.Region_Offsets[1])):
                             print("Already at park position")
                             
                             if self.Current_Region.Ore_Deposits is not None:
                                 print("Going to ore deposit")
                                 
-                                if self.icon.contains(Location(Reg.x + self.Current_Region.Ore_Offset[0], Reg.y + self.Current_Region.Ore_Offset[1])):
+                                if self.icon.contains(Location(Reg.x + self.Current_Region.Ore_Offsets[0], Reg.y + self.Current_Region.Ore_Offsets[1])):
                                     print("Already at ore deposit")
                                 else:
-                                    click(Location(Reg.x + self.Current_Region.Ore_Offset[0], Reg.y + self.Current_Region.Ore_Offset[1]))
-                                    click(Location(Reg.x + self.Current_Region.Ore_Offset[0], Reg.y + self.Current_Region.Ore_Offset[1] - 80))
+                                    click(Location(Reg.x + self.Current_Region.Ore_Offsets[0], Reg.y + self.Current_Region.Ore_Offsets[1]))
+                                    click(Location(Reg.x + self.Current_Region.Ore_Offsets[0], Reg.y + self.Current_Region.Ore_Offsets[1] - 80))
                                     time.sleep(5)
                                 
                                 if self.Check_Ore():
                                     print("Region", self.Current_Region, "Clear")
-                                    Region_Clear = True
+                                    self.Region_Clear = True
                             else:
                                 print("Region", self.Current_Region, "Clear")
-                                Region_Clear = True
+                                self.Region_Clear = True
                                 
                         else:
-                            click(Location(Reg.getCenter().x + self.Current_Region.Region_Offset[0], Reg.getCenter().y + self.Current_Region.Region_Offset[1]))
-                            click(Location(Reg.getCenter().x + self.Current_Region.Region_Offset[0], Reg.getCenter().y + self.Current_Region.Region_Offset[1] - 80))
+                            click(Location(Reg.getCenter().x + self.Current_Region.Region_Offsets[0], Reg.getCenter().y + self.Current_Region.Region_Offsets[1]))
+                            click(Location(Reg.getCenter().x + self.Current_Region.Region_Offsets[0], Reg.getCenter().y + self.Current_Region.Region_Offsets[1] - 80))
                         break
     
                 else:
@@ -283,8 +284,8 @@ class Zone_Goal(Goal):
             else:
                 Ore_Deposit.highlight(1)
                 s.click(s.getCenter())
-                icon = s.exists("You_Received.png",d)
-                if icon != None:
+                self.icon = s.exists("You_Received.png",d)
+                if self.icon != None:
                     self.Check_Received()
         
         return Deposit_Cleared
@@ -432,7 +433,7 @@ class Zone_Goal(Goal):
                     
         Settings.WaitScanRate = 3
         Settings.MoveMouseDelay = 0.3
-        '''
+        
         return
 
     def Enable_Auto_Battle(self):
@@ -440,21 +441,19 @@ class Zone_Goal(Goal):
         global Sheli_Order
 
         print("Enabling Auto Battle")
-
-        '''
-        s.click(Location(690, 750))
+        
+        s.click(Location(m*s.x + 690, m*s.y + 750))
         time.sleep(2)
-    
         
         for i in range(1,Sheli_Order):
-            jcon.click()
+            self.icon.click()
             time.sleep(2)
     
-        s.click(Location(1100, 680))
+        s.click(Location(m*s.x + 1100, m*s.y + 680))
         time.sleep(2)
-        s.click(Location(1000, 1025))
+        s.click(Location(m*s.x + 1000, m*s.y + 1025))
         time.sleep(0.2)
-        s.click(Location(1250, 750))
+        s.click(Location(m*s.x + 1250, m*s.y + 750))
         time.sleep(1)
         
     
@@ -464,7 +463,7 @@ class Zone_Goal(Goal):
         print("At Zone Menu")
 
         if self.Entered_Zone:
-            self.Goal_Completed = True
+            self.Region_Clear = True
             print("Exited Zone")
 
         else:
@@ -475,9 +474,9 @@ class Zone_Goal(Goal):
 
 
 
-class Region():
+class Zone_Region():
 
-    def __init__(self, Region_Icon, Region_Offsets, Ore_Deposits = [], Ore_Offsets = []):
+    def __init__(self, Region_Icon, Region_Offsets = None, Ore_Deposits = None, Ore_Offsets = None):
         self.Region_Icon = Region_Icon
         self.Region_Offsets = Region_Offsets
         self.Ore_Deposits = Ore_Deposits
@@ -485,17 +484,17 @@ class Region():
 
 
 
-Goto_NH_Triggers = ["Retry_icon",  "Open_World_Map_Icon",  "Zoom_In_Icon",  "NH_Inn_Icon"]
+Goto_NH_Triggers = ["Retry_icon",  "Open_World_Map_Icon",  "Zoom_In_Icon",  "At_Northern_Hollow_Icon"]
 
 Goto_NH = Goto_Goal(World_Map_Target = "Northern_Hollow_Icon", Destination = "NH", Triggers = Goto_NH_Triggers)
 
-Goto_GC_Triggers = ["Retry_icon", "Open_World_Map_Icon", "Zoom_In_Icon", "World_Map_icon"]
+Goto_GC_Triggers = ["Retry_icon", "At_Ghost_Castle_Icon", "Zoom_In_Icon", "World_Map_Icon"]
 
 Goto_GC = Goto_Goal(World_Map_Target = "Ghost_Castle_Icon", Destination = "GC", Triggers = Goto_GC_Triggers)
 
 
 Stay_Inn_Triggers = ["Retry_icon", "Inn_Stay_Icon", "Inn_Eco_Room_icon", "OK_icon", "Refilled_Icon",
-                    "Was_Learned_Icon", "Close_lvl_up", "Level_Up_Next_Icon"]
+                    "Was_Learned_Icon", "Close_lvl_up", "Level_Up_Next_Icon", "Inn_Icon"]
 
 Stay_Inn = Goal(Triggers = Stay_Inn_Triggers)
 
@@ -504,15 +503,15 @@ Clear_Baileys_Triggers = ["Retry_icon", "In_Dungeon_Icon", "Map_Open_Icon", "Ope
                           "Yuzu_Icon", "Chest_Trapped_Icon", "Ghost_Castle_Entrance_Icon", "You_Received",
                           "Defend_Icon"]
 
-Baileys_regions = [
-    Region(Region_Icon = "Region_0", Region_Offsets = [-20, 50], Ore_Deposits = "Ore_Deposit_0", Ore_Offsets = [200, 160]),
-    Region(Region_Icon = "Region_1", Region_Offsets = [0, 30], Ore_Deposits = None, Ore_Offsets = None),
-    Region(Region_Icon = "Region_2", Region_Offsets = [-35, -20], Ore_Deposits = "Ore_Deposit_1", Ore_Offsets = [60, 200]),
-    Region(Region_Icon = "Region_3", Region_Offsets = [35, -20], Ore_Deposits = "Ore_Deposit_1", Ore_Offsets = [275, 205]),
-    Region(Region_Icon = "Region_4", Region_Offsets = [0, 0], Ore_Deposits = None, Ore_Offsets = None)
+Baileys_Regions = [
+    Zone_Region(Region_Icon = "Region_0", Region_Offsets = [-20, 50], Ore_Deposits = "Ore_Deposit_0", Ore_Offsets = [200, 160]),
+    Zone_Region(Region_Icon = "Region_1", Region_Offsets = [0, 30], Ore_Deposits = None, Ore_Offsets = None),
+    Zone_Region(Region_Icon = "Region_2", Region_Offsets = [-35, -20], Ore_Deposits = "Ore_Deposit_1", Ore_Offsets = [60, 200]),
+    Zone_Region(Region_Icon = "Region_3", Region_Offsets = [35, -20], Ore_Deposits = "Ore_Deposit_1", Ore_Offsets = [275, 205]),
+    Zone_Region(Region_Icon = "Region_4", Region_Offsets = [0, 0], Ore_Deposits = None, Ore_Offsets = None)
 ]
 
-Clear_Baileys = Zone_Goal(Triggers = Clear_Baileys_Triggers, Regions = Baileys_regions)
+Clear_Baileys = Zone_Goal(Triggers = Clear_Baileys_Triggers, Regions = Baileys_Regions)
 
 
 All_Triggers = {
@@ -524,7 +523,7 @@ All_Triggers = {
         "In_Dungeon_Icon" : Zone_Goal.In_Zone,
         "Map_Open_Icon" : Zone_Goal.Nav_Zone_Map,
         "Open_Chest_Icon" : Zone_Goal.Check_Chest,
-        "Yuzu_Icon" : Goal.click,       # Chest opener
+        "Yuzu_Icon" : Goal.Safe_Click,       # Chest opener
         "Chest_Trapped_Icon" : Zone_Goal.Disarm_Chest,
         "Defend_Icon" : Zone_Goal.Enable_Auto_Battle,
 
@@ -533,25 +532,23 @@ All_Triggers = {
         "You_Received" : Zone_Goal.Check_Received,
         
         # Generic Map Triggers
-        "World_Map_Icon" : Goal.click,
+        "World_Map_Icon" : Goal.Safe_Click,
         "Zoom_In_Icon" : Goto_Goal.Nav_World_Map,
         
-        # Goto_NH Specific Triggers
-        "NH_Inn_Icon" : Goto_Goal.At_Northern_Hollow,
-        
-        # Goto_GC Specific Triggers
-        "Open_World_Map_Icon" : Goto_Goal.At_Ghost_Castle,
-        "Ghost_Castle_Entrance_Icon" : Goto_Goal.At_Ghost_Castle,
+        # Goto Specific Triggers
+        "At_Northern_Hollow_Icon" : Goto_Goal.At_Northern_Hollow,
+        "At_Ghost_Castle_Icon" : Goto_Goal.At_Ghost_Castle,
+        "Open_World_Map_Icon" : Goal.Safe_Click,
         
         # Inn Specific Triggers
         "Inn_Icon" : Goal.At_Inn,
         "Inn_Stay_Icon" : Goal.Inn_Menu,
-        "Inn_Eco_Room_icon" : Goal.click,
-        "OK_icon" : Goal.click,
+        "Inn_Eco_Room_icon" : Goal.Safe_Click,
+        "OK_icon" : Goal.Safe_Click,
         "Refilled_Icon" : Goal.Staying_Inn,
-        "Was_Learned_Icon" : Goal.click,
-        "Close_lvl_up" : Goal.click,
-        "Level_Up_Next_Icon" : Goal.click}
+        "Was_Learned_Icon" : Goal.Safe_Click,
+        "Close_lvl_up" : Goal.Safe_Click,
+        "Level_Up_Next_Icon" : Goal.Safe_Click}
 
 
 Baileys_Macro = [Stay_Inn, Goto_GC, Clear_Baileys, Goto_NH]

@@ -16,7 +16,7 @@ Region_Clear = False
 Stayed_Inn = False
 Exiting_Inn = False
 Set_Sheli = False
-Sheli_Order = 1
+Sheli_Order = 2
 
 MC_Map_Icons = ["MC_Map_Icon_0.png", "MC_Map_Icon_1.png", "MC_Map_Icon_2.png", "MC_Map_Icon_3.png"]
 

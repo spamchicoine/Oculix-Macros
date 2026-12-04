@@ -551,7 +551,7 @@ All_Triggers = {
         "Level_Up_Next_Icon" : Goal.Safe_Click}
 
 
-Baileys_Macro = [Stay_Inn, Goto_GC, Clear_Baileys, Goto_NH]
+Baileys_Macro = [Clear_Baileys]*3 + [Goto_NH, Stay_Inn, Goto_GC]
 
 while True:
     for goal in Baileys_Macro:

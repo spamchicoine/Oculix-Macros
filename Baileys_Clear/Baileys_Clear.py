@@ -1,31 +1,19 @@
-Locations = [
-        "Location_0.png","Location_1.png","Location_2.png","Location_12.png"]
+Baileys_Triggers = ["Retry_icon", "In_Dungeon_Icon", "Map_Open_Icon", "Open_Chest_Icon",
+                          "Yuzu_Icon", "Chest_Trapped_Icon", "Ghost_Castle_Entrance_Icon", "You_Received",
+                          "Defend_Icon"]
 
-Chest_Regions = [
-        "Chest_Region_0.png","Chest_Region_1.png","Chest_Region_2.png"]
+Baileys_Regions = [
+    Zone_Region(Region_Icon = "Baileys_Region_0", Region_Offsets = [-20, 50], Ore_Deposits = "Baileys_Ore_Deposit_0", Ore_Offsets = [200, 160]),
+    Zone_Region(Region_Icon = "Baileys_Region_1", Region_Offsets = [0, 30], Ore_Deposits = None, Ore_Offsets = None),
+    Zone_Region(Region_Icon = "Baileys_Region_2", Region_Offsets = [-35, -20], Ore_Deposits = "Baileys_Ore_Deposit_1", Ore_Offsets = [60, 200]),
+    Zone_Region(Region_Icon = "Baileys_Region_3", Region_Offsets = [35, -20], Ore_Deposits = "Baileys_Ore_Deposit_1", Ore_Offsets = [275, 205]),
+    Zone_Region(Region_Icon = "Baileys_Region_4", Region_Offsets = [0, 0], Ore_Deposits = None, Ore_Offsets = None)
+]
 
-Ore_Deposits  = [None, "Ore_Deposit_0.png", None, None]
+Clear_Baileys = Zone_Goal(Triggers = Baileys_Triggers, Regions = Baileys_Regions)
 
-Ore_Regions = [None, Location(m*s.x+ 1140, 790 - 100*m), None, None]
-
-C_Flags = [0, 0, 1, 0]
-
-
-#R_Flags = [0, 0, 0, 1, 0, 0, 1, 0]    # Used to prevent searching for combat in next area
-
-#O_Flags = [0, 0, 0, 0, 1, 0, 0, 1]    # Used to correct pathing to ore
-
-r=1
+Baileys_Macro = [Clear_Baileys]*3 + [Goto_NH, Stay_Inn, Goto_GC]
 
 while True:
-
-    GOTO_Ghost_Castle()
-
-    for f in range(3):
-        s.wait("Ghost_Castle_Entrance_icon.png",d*2).highlight(1).click()
-
-        Nav_Map()
-
-    GOTO_Northern_Hollow()
-
-    Inn_Stay()
+    for goal in Baileys_Macro:
+        goal.Loop()

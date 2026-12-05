@@ -1,8 +1,8 @@
 
 import time
 
-s = Screen(1)
-m = True
+s = Screen(0)
+m = False
 
 Set_Sheli = False
 Sheli_Order = 2

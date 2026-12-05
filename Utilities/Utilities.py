@@ -1,6 +1,7 @@
-
+import os
 import time
 
+# Globals
 s = Screen(0)
 m = False
 
@@ -9,6 +10,11 @@ Sheli_Order = 2
 d = 10
 Stop_Distance = 0
 
+# Load images
+for root, dirs, files in os.walk(r"C:\Users\Meronamsamho\Documents\Macros\Assets\Shared_Images"):
+    addImagePath(root)
+
+# General goal (unit of a macro) class
 class Goal(object):
 
     def __init__(self, Triggers):

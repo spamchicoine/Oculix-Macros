@@ -2,8 +2,8 @@ import os
 import time
 
 # Globals
-s = Screen(0)
-m = False
+s = Screen(1)
+m = True
 
 Set_Sheli = False
 Sheli_Order = 2
@@ -198,21 +198,28 @@ class Zone_Goal(Goal):
     def Nav_Zone_Map(self):
         
         Settings.MinSimilarity = 0.7
-        print("Checking for region", self.Current_Region)
+        print("Checking for region", self.Current_Region.Region_Icon)
         Reg = s.exists(self.Current_Region.Region_Icon, 2)
         
         if Reg != None:
             Reg.highlight(1)
             
             Settings.MinSimilarity = 0.9
-            print("Checking for chests in region", self.Current_Region)
-            Chest_icon = Reg.exists("Chest_Icon.png",2)
+            print("Checking for chests in region", self.Current_Region.Region_Icon)
+            self.icon = Reg.exists("Chest_Icon.png",2)
             Settings.MinSimilarity = 0.7
     
-            if Chest_icon != None:
+            if self.icon is not None:
                 print("Found chest in region", self.Current_Region)
-                Chest_icon.click()
-                click(Location(Chest_icon.getCenter().x, Chest_icon.getCenter().y -80))
+                self.icon.click()
+                
+                if (self.icon.y < 140):
+                    print("AutoMove Flipped")
+                    click(Location(self.icon.getCenter().x, self.icon.getCenter().y + 80))
+                                
+                else:
+                    click(Location(self.icon.getCenter().x, self.icon.getCenter().y - 80))
+                    
                 time.sleep(10)
             
             else:
@@ -224,7 +231,7 @@ class Zone_Goal(Goal):
                     if self.icon != None:
                         self.icon.highlight(1)
                         
-                        if self.icon.contains(Location(Reg.getCenter().x + self.Current_Region.Region_Offsets[0], Reg.getCenter().y + self.Current_Region.Region_Offsets[1])):
+                        if self.icon.contains(Location(Reg.getCenter().x + self.Current_Region.Park_Offsets[0], Reg.getCenter().y + self.Current_Region.Park_Offsets[1])):
                             print("Already at park position")
                             
                             if self.Current_Region.Ore_Deposits is not None:
@@ -245,8 +252,15 @@ class Zone_Goal(Goal):
                                 self.Region_Clear = True
                                 
                         else:
-                            click(Location(Reg.getCenter().x + self.Current_Region.Region_Offsets[0], Reg.getCenter().y + self.Current_Region.Region_Offsets[1]))
-                            click(Location(Reg.getCenter().x + self.Current_Region.Region_Offsets[0], Reg.getCenter().y + self.Current_Region.Region_Offsets[1] - 80))
+                            click(Location(Reg.getCenter().x + self.Current_Region.Park_Offsets[0], Reg.getCenter().y + self.Current_Region.Park_Offsets[1]))
+
+                            if ((Reg.getCenter().y + self.Current_Region.Park_Offsets[1]) < 140):
+                                print("AutoMove Flipped")
+                                click(Location(Reg.getCenter().x + self.Current_Region.Park_Offsets[0], Reg.getCenter().y + self.Current_Region.Park_Offsets[1] + 80))
+                                
+                            else:
+                                click(Location(Reg.getCenter().x + self.Current_Region.Park_Offsets[0], Reg.getCenter().y + self.Current_Region.Park_Offsets[1] - 80))
+                            
                         break
     
                 else:
@@ -358,7 +372,7 @@ class Zone_Goal(Goal):
                     print("Disarm timeout")
                     flag = False
                         
-            s_t = time.time()
+            
             flag = True
             while flag:
                 Disarm_Marker = Disarm_Region.exists("Disarm_Marker.png",0)
@@ -373,7 +387,7 @@ class Zone_Goal(Goal):
                         
                         flag =  False
                     
-                        icon = Disarms_Left_Region.exists("2_Disarms_Left.png",2)
+                        icon = Disarms_Left_Region.exists("1_Disarms_Left.png",2)
                         if icon is None:
                             return
                     
@@ -381,7 +395,7 @@ class Zone_Goal(Goal):
     
                         if Disarm_Marker != None:
                             Stop_Gap = Disarm_Marker.x - ncenter
-                            Stop_Distance = (disarm - Stop_Gap) - (Stop_Gap/4)
+                            Stop_Distance = (disarm - Stop_Gap)# - (Stop_Gap/3)
                             print("Stop_Distance:", Stop_Distance, "Stop_Gap:", Stop_Gap)
                             
                         else:
@@ -470,21 +484,20 @@ class Zone_Goal(Goal):
 
 class Zone_Region():
 
-    def __init__(self, Region_Icon, Region_Offsets = None, Ore_Deposits = None, Ore_Offsets = None):
+    def __init__(self, Region_Icon, Park_Offsets = None, Ore_Deposits = None, Ore_Offsets = None):
         self.Region_Icon = Region_Icon
-        self.Region_Offsets = Region_Offsets
+        self.Park_Offsets = Park_Offsets
         self.Ore_Deposits = Ore_Deposits
         self.Ore_Offsets = Ore_Offsets
 
 
+Goto_NH_Triggers = ["Retry_icon",  "Open_World_Map_Icon", "Zoom_In_Icon",  "At_NH_Icon"]
 
-Goto_NH_Triggers = ["Retry_icon",  "Open_World_Map_Icon", "Zoom_In_Icon",  "At_Northern_Hollow_Icon"]
+Goto_NH = Goto_Goal(World_Map_Target = "NH_Icon", Destination = "NH", Triggers = Goto_NH_Triggers)
 
-Goto_NH = Goto_Goal(World_Map_Target = "Northern_Hollow_Icon", Destination = "NH", Triggers = Goto_NH_Triggers)
+Goto_GC_Triggers = ["Retry_icon", "At_GC_Icon", "Zoom_In_Icon", "World_Map_Icon"]
 
-Goto_GC_Triggers = ["Retry_icon", "At_Ghost_Castle_Icon", "Zoom_In_Icon", "World_Map_Icon"]
-
-Goto_GC = Goto_Goal(World_Map_Target = "Ghost_Castle_Icon", Destination = "GC", Triggers = Goto_GC_Triggers)
+Goto_GC = Goto_Goal(World_Map_Target = "GC_Icon", Destination = "GC", Triggers = Goto_GC_Triggers)
 
 Goto_HI_Triggers = ["Retry_icon",  "Open_World_Map_Icon", "Zoom_In_Icon",  "At_HI_Icon"]
 
@@ -509,7 +522,7 @@ All_Triggers = {
         # Generic Dungeon Triggers
         "In_Dungeon_Icon" : Zone_Goal.In_Zone,
         "Map_Open_Icon" : Zone_Goal.Nav_Zone_Map,
-        "Open_Chest_Icon" : Zone_Goal.Check_Chest,
+        "Open_Chest_Icon" : Goal.Safe_Click,
         "Yuzu_Icon" : Goal.Safe_Click,       # Chest opener
         "Chest_Trapped_Icon" : Zone_Goal.Disarm_Chest,
         "Defend_Icon" : Zone_Goal.Enable_Auto_Battle,
@@ -517,7 +530,6 @@ All_Triggers = {
         # Specific Dungeon triggers
         "Ghost_Castle_Entrance_Icon" : Zone_Goal.Zone_Menu,
         "You_Received" : Zone_Goal.Check_Received,
-
         "AW_B1F_Entrance" : Zone_Goal.Zone_Menu,
         
         # Generic Map Triggers
@@ -527,10 +539,10 @@ All_Triggers = {
         # Goto Specific Triggers
         
         "Open_World_Map_Icon" : Goal.Safe_Click,
-        "At_Ghost_Castle_Icon" : lambda self: Goto_Goal.At_Location(self, "GC"),
+        "At_GC_Icon" : lambda self: Goto_Goal.At_Location(self, "GC"),
         "At_AW_Icon" :  lambda self: Goto_Goal.At_Location(self, "AW"),
         "At_HI_Icon" : lambda self: Goto_Goal.At_Location(self, "HI"),
-        "At_Northern_Hollow_Icon" : lambda self: Goto_Goal.At_Location(self, "NH"),
+        "At_NH_Icon" : lambda self: Goto_Goal.At_Location(self, "NH"),
         
         
         # Inn Specific Triggers

@@ -1,10 +1,14 @@
 
-#Settings.MinSimilarity = 0.7
-#icon = Screen(1).wait("Alabaster_B1F_Region_0.png",10)
-#icon.highlight(1)
-#click(Location(icon.getCenter().x + 35, icon.getCenter().y - 130))
+Settings.WaitScanRate = 3
+Settings.MinSimilarity = 0.7
+Settings.MoveMouseDelay = 0.5
 
-#addImagePath(r"C:\Users\Meronamsamho\Documents\Macros\Utilities")
-
-icon = Screen(1).wait("AW_Icon.png", 3)
+    
+icon = s.exists("Alabaster_B1F_Region_2.png", 3)
 icon.highlight(1)
+
+Park_Offsets = [0, -70]
+
+click(Location(icon.getCenter().x + Park_Offsets[0], icon.getCenter().y + Park_Offsets[1]))
+
+

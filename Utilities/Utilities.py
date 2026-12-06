@@ -2,8 +2,8 @@ import os
 import time
 
 # Globals
-s = Screen(1)
-m = True
+s = Screen(0)
+m = False
 
 Set_Sheli = False
 Sheli_Order = 2
@@ -11,7 +11,9 @@ d = 10
 Stop_Distance = 0
 
 # Load images
-for root, dirs, files in os.walk(r"C:\Users\Meronamsamho\Documents\Macros\Assets\Shared_Images"):
+#Shared_Image_Path = r"C:\Users\Meronamsamho\Documents\Macros\Assets\Shared_Images"
+Shared_Image_Path = r"C:\Users\OEM\Documents\GitHub\Oculix-Macros\Assets\Shared_Images"
+for root, dirs, files in os.walk(Shared_Image_Path):
     addImagePath(root)
 
 # General goal (unit of a macro) class
@@ -213,7 +215,7 @@ class Zone_Goal(Goal):
                 print("Found chest in region", self.Current_Region)
                 self.icon.click()
                 
-                if (self.icon.y < 140):
+                if (self.icon.y < (240 - 100*m)):
                     print("AutoMove Flipped")
                     click(Location(self.icon.getCenter().x, self.icon.getCenter().y + 80))
                                 
@@ -254,7 +256,7 @@ class Zone_Goal(Goal):
                         else:
                             click(Location(Reg.getCenter().x + self.Current_Region.Park_Offsets[0], Reg.getCenter().y + self.Current_Region.Park_Offsets[1]))
 
-                            if ((Reg.getCenter().y + self.Current_Region.Park_Offsets[1]) < 140):
+                            if ((Reg.getCenter().y + self.Current_Region.Park_Offsets[1]) < (240 - 100*m)):
                                 print("AutoMove Flipped")
                                 click(Location(Reg.getCenter().x + self.Current_Region.Park_Offsets[0], Reg.getCenter().y + self.Current_Region.Park_Offsets[1] + 80))
                                 

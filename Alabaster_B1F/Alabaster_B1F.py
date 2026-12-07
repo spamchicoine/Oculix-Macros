@@ -13,7 +13,7 @@ Alabaster_B1F_Regions = [
 
 Alabaster_B1F = Zone_Goal(Triggers = Alabaster_B1F_Triggers, Regions = Alabaster_B1F_Regions)
 
-Alabaster_B1F_Macro = [Alabaster_B1F]*2 + [Goto_HI, Stay_Inn, Goto_AW]
+Alabaster_B1F_Macro = [Alabaster_B1F]*3 + [Goto_HI, Stay_Inn, Goto_AW]
 
 while True:
     for goal in Alabaster_B1F_Macro:

@@ -2,8 +2,8 @@ import os
 import time
 
 # Globals
-s = Screen(0)
-m = False
+s = Screen(1)
+m = True
 
 Set_Sheli = False
 Sheli_Order = 2
@@ -11,8 +11,8 @@ d = 10
 Stop_Distance = 0
 
 # Load images
-#Shared_Image_Path = r"C:\Users\Meronamsamho\Documents\Macros\Assets\Shared_Images"
-Shared_Image_Path = r"C:\Users\OEM\Documents\GitHub\Oculix-Macros\Assets\Shared_Images"
+Shared_Image_Path = r"C:\Users\Meronamsamho\Documents\Macros\Assets\Shared_Images"
+#Shared_Image_Path = r"C:\Users\OEM\Documents\GitHub\Oculix-Macros\Assets\Shared_Images"
 for root, dirs, files in os.walk(Shared_Image_Path):
     addImagePath(root)
 
@@ -226,7 +226,7 @@ class Zone_Goal(Goal):
             
             else:
                 # Go to region park position
-                Settings.MinSimilarity = 0.9
+                Settings.MinSimilarity = 0.95
                 for i in self.MC_Map_Icons:
                     self.icon = s.exists(i,0)
                             

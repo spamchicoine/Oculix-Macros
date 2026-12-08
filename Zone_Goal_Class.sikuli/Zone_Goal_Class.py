@@ -1,142 +1,3 @@
-import os
-import time
-
-# Globals
-s = Screen(1)
-m = True
-
-Set_Sheli = False
-Sheli_Order = 2
-d = 10
-Stop_Distance = 0
-
-# Load images
-Shared_Image_Path = r"C:\Users\Meronamsamho\Documents\Macros\Assets\Shared_Images"
-#Shared_Image_Path = r"C:\Users\OEM\Documents\GitHub\Oculix-Macros\Assets\Shared_Images"
-for root, dirs, files in os.walk(Shared_Image_Path):
-    addImagePath(root)
-
-# General goal (unit of a macro) class
-class Goal(object):
-
-    def __init__(self, Triggers):
-        self.icon = None
-        self.Goal_Completed = False
-        self.Triggers = Triggers
-        self.Stayed_Inn = False
-
-    def Loop(self):
-        self.Goal_Completed = False
-        self.Stayed_Inn = False
-
-        while not self.Goal_Completed:    # Iterate over possible scenarios and respond accordingly with the respective function
-            self.State_Loop()
-
-        print(self, "Goal Completed")
-
-        return
-    
-    def State_Loop(self):
-        
-        for trig in self.Triggers:
-
-            Settings.MinSimilarity = 0.8
-            self.icon = s.exists(trig+".png",0)
-
-            if self.icon is not None:    # Check if scenario is present
-                self.icon.highlight(1)
-                print("Found", trig)
-
-                All_Triggers[trig](self)
-            
-                
-        return
-
-    def Safe_Click(self):
-        click(self.icon)
-        return
-
-    def Network_Retry(self):
-        print("Retrying network connection")
-        
-        self.icon = s.exists("Retry_icon.png",1)
-        while self.icon != None:
-            self.icon.highlight(1).click()
-            time.sleep(2)
-            self.icon = s.exists("Retry_icon.png", 1)
-        
-        print("Disconnect cleared")
-        return
-
-    def At_Inn(self):
-        
-        if self.Stayed_Inn:
-            print("Exited Inn")
-            self.Goal_Completed = True
-
-        else:
-            print("Enter Inn")
-            self.icon.highlight(1).click()
-        
-        return
-
-    def Inn_Menu(self):
-        print("Inn Menu")
-        
-        if self.Stayed_Inn:
-            print("Exit Inn Menu")
-            self.icon = s.exists("Inn_Exit_icon.png", 2)
-            if self.icon is not None:
-                self.icon.highlight(1).click()
-                        
-        else:
-            print("Staying Inn")
-            self.icon.highlight(1).click()
-        
-        return
-
-    def Staying_Inn(self):
-        self.Stayed_Inn = True
-        self.icon.click()
-        print("Staying in Inn")
-        return
-
-class Goto_Goal(Goal):
-
-    def __init__(self, Triggers = None, World_Map_Target = None, Destination = None):
-        super(Goto_Goal, self).__init__(Triggers)
-        self.World_Map_Target = World_Map_Target
-        self.Destination = Destination
-
-
-    def At_Location(self, location):
-        print("In", location)
-
-        if self.Destination == location:
-            print("At Correct Location")
-            self.Goal_Completed = True
-            
-        else:
-            print("At Wrong Location")
-
-        return
-    
-    def Nav_World_Map(self):
-        print("Going to world map target")
-        
-        self.icon = s.exists(self.World_Map_Target, 2)
-
-        if self.icon != None:
-            print("Found world map target")
-            self.icon.highlight(1).click()
-                
-        else:
-            print("Exiting World Map")
-            s.click(Location(m*s.x+1190, 1040-100*m))    # Location of exit button used because it could be obscured by game cursor
-        
-        return
-        
-
 class Zone_Goal(Goal):
 
     def __init__(self, Triggers = None, Regions = None):
@@ -167,7 +28,7 @@ class Zone_Goal(Goal):
             
         for i in range(2):
             time.sleep(1)
-            self.icon = s.exists("In_Dungeon_Icon.png",0)
+            self.icon = self.S.exists("In_Dungeon_Icon.png",0)
     
             if self.icon != None:
                 self.icon.highlight(1)
@@ -201,7 +62,7 @@ class Zone_Goal(Goal):
         
         Settings.MinSimilarity = 0.7
         print("Checking for region", self.Current_Region.Region_Icon)
-        Reg = s.exists(self.Current_Region.Region_Icon, 2)
+        Reg = self.S.exists(self.Current_Region.Region_Icon, 2)
         
         if Reg != None:
             Reg.highlight(1)
@@ -228,7 +89,7 @@ class Zone_Goal(Goal):
                 # Go to region park position
                 Settings.MinSimilarity = 0.95
                 for i in self.MC_Map_Icons:
-                    self.icon = s.exists(i,0)
+                    self.icon = self.S.exists(i,0)
                             
                     if self.icon != None:
                         self.icon.highlight(1)
@@ -278,12 +139,12 @@ class Zone_Goal(Goal):
         while True:
     
             Settings.MinSimilarity = 0.8
-            Ore_Deposit = s.exists(self.Current_Region.Ore_Deposits, 4)
+            Ore_Deposit = self.S.exists(self.Current_Region.Ore_Deposits, 4)
         
             if Ore_Deposit is None:
                 print("Ore deposit not detected")
                 Settings.MinSimilarity = 0.7
-                Ore_Socket = s.exists("Ore_Socket.png",d)
+                Ore_Socket = self.S.exists("Ore_Socket.png",d)
                 if Ore_Socket != None:
                     Ore_Socket.highlight(1)
                     print("Ore Socket Detected")
@@ -293,8 +154,8 @@ class Zone_Goal(Goal):
     
             else:
                 Ore_Deposit.highlight(1)
-                s.click(s.getCenter())
-                self.icon = s.exists("You_Received.png",d)
+                self.S.click(self.S.getCenter())
+                self.icon = self.S.exists("You_Received.png",d)
                 if self.icon != None:
                     self.Check_Received()
         
@@ -304,7 +165,7 @@ class Zone_Goal(Goal):
         print("Checking received")
         
         self.icon.highlight(1).click()
-        self.icon = s.exists("Pickaxe_Broken.png",3)
+        self.icon = self.S.exists("Pickaxe_Broken.png",3)
         if self.icon != None:
             time.sleep(3)
         
@@ -315,7 +176,7 @@ class Zone_Goal(Goal):
         
         Settings.MinSimilarity = 0.8
         
-        self.icon = s.exists("Open_Chest_Icon.png",d*4)
+        self.icon = self.S.exists("Open_Chest_Icon.png",d*4)
         if self.icon != None:
             self.icon.highlight(1).click()
             print("Found Chest")
@@ -327,16 +188,16 @@ class Zone_Goal(Goal):
         
         Settings.MinSimilarity = 0.9
         self.Afraid_of_Traps_icon.highlight(1)
-        s.wait("MC_icon.png", d).highlight(1).click()    # Open MC char menu
+        self.S.wait("MC_icon.png", d).highlight(1).click()    # Open MC char menu
         Paid_Gem_icon = s.wait("Paid_Gem_icon.png",d).highlight(1)    # Wait for menu to load
-        s.click(Location(Paid_Gem_icon.x + 520, Paid_Gem_icon.y + 450))    # Open inventory
+        self.S.click(Location(Paid_Gem_icon.x + 520, Paid_Gem_icon.y + 450))    # Open inventory
         Treasure_Fever = s.exists("Treasure_Fever.png",d)    # Check if we have a treasure fever
         
         if Treasure_Fever != None:
             Treasure_Fever.highlight(1).click()
-            s.wait("MC_icon.png",d).highlight(1).click()
-            s.wait("Item_List_icon.png",d).highlight(1)
-            s.click(Location(Paid_Gem_icon.x + 30, Paid_Gem_icon.y + 450))    # Close MC char menu
+            self.S.wait("MC_icon.png",d).highlight(1).click()
+            self.S.wait("Item_List_icon.png",d).highlight(1)
+            self.S.click(Location(Paid_Gem_icon.x + 30, Paid_Gem_icon.y + 450))    # Close MC char menu
 
         Settings.MinSimilarity = 0.8
         
@@ -349,12 +210,12 @@ class Zone_Goal(Goal):
         Settings.MinSimilarity = 0.9
         Settings.MoveMouseDelay = 0
         global Stop_Distance
-        Disarms_Left_Region = Region(m*s.x + 685, 160 - 100*m, 40, 40)
-        Disarm_Region = Region(m*s.x + 650, 55 - 100*m, 632, 70)
-        left = m*s.x + 670
-        right = m*s.x + 1245
-        center = m*s.x + 960
-        disarm = m*s.x + 1110
+        Disarms_Left_Region = Region(m*self.S.x + 685, 160 - 100*m, 40, 40)
+        Disarm_Region = Region(m*self.S.x + 650, 55 - 100*m, 632, 70)
+        left = m*self.S.x + 670
+        right = m*self.S.x + 1245
+        center = m*self.S.x + 960
+        disarm = m*self.S.x + 1110
     
         #icon = Disarms_Left_Region.exists("3_Disarms_Left.png", 2)
         icon = Disarms_Left_Region.exists("2_Disarms_Left.png",2)
@@ -382,7 +243,7 @@ class Zone_Goal(Goal):
                     print(Disarm_Marker)
                     
                     if Disarm_Marker.x >= center:
-                        s.click(Location(950+s.x*m, 650 - 100*m))
+                        self.S.click(Location(950 + m*self.S.x, 650 - 100*m))
                         
                         ncenter = Disarm_Marker.x
                         print("At center", ncenter)
@@ -433,7 +294,7 @@ class Zone_Goal(Goal):
                 if Disarm_Marker:
                     print(Disarm_Marker)
                     if Disarm_Marker.x >= Stop_Distance:
-                        s.click(Location(950+s.x*m, 650 - 100*m))
+                        self.S.click(Location(950 + m*self.S.x, 650 - 100*m))
                         print("At stop point", Disarm_Marker.x)
                         flag =  False
     
@@ -452,18 +313,18 @@ class Zone_Goal(Goal):
 
         print("Enabling Auto Battle")
         
-        s.click(Location(m*s.x + 690, m*s.y + 750))
+        self.S.click(Location(m*self.S.x + 690, m*self.S.y + 750))
         time.sleep(2)
         
         for i in range(1,Sheli_Order):
             self.icon.click()
             time.sleep(2)
     
-        s.click(Location(m*s.x + 1100, m*s.y + 680))
+        self.S.click(Location(m*self.S.x + 1100, m*self.S.y + 680))
         time.sleep(2)
-        s.click(Location(m*s.x + 1000, m*s.y + 1025))
+        self.S.click(Location(m*self.S.x + 1000, m*self.S.y + 1025))
         time.sleep(0.2)
-        s.click(Location(m*s.x + 1250, m*s.y + 750))
+        self.S.click(Location(m*self.S.x + 1250, m*self.S.y + 750))
         time.sleep(1)
         
     
@@ -481,80 +342,3 @@ class Zone_Goal(Goal):
             print("Entering Zone")
 
         return
-
-
-
-class Zone_Region():
-
-    def __init__(self, Region_Icon, Park_Offsets = None, Ore_Deposits = None, Ore_Offsets = None):
-        self.Region_Icon = Region_Icon
-        self.Park_Offsets = Park_Offsets
-        self.Ore_Deposits = Ore_Deposits
-        self.Ore_Offsets = Ore_Offsets
-
-
-Goto_NH_Triggers = ["Retry_icon",  "Open_World_Map_Icon", "Zoom_In_Icon",  "At_NH_Icon"]
-
-Goto_NH = Goto_Goal(World_Map_Target = "NH_Icon", Destination = "NH", Triggers = Goto_NH_Triggers)
-
-Goto_GC_Triggers = ["Retry_icon", "At_GC_Icon", "Zoom_In_Icon", "World_Map_Icon"]
-
-Goto_GC = Goto_Goal(World_Map_Target = "GC_Icon", Destination = "GC", Triggers = Goto_GC_Triggers)
-
-Goto_HI_Triggers = ["Retry_icon",  "Open_World_Map_Icon", "Zoom_In_Icon",  "At_HI_Icon"]
-
-Goto_HI = Goto_Goal(World_Map_Target = "HI_Icon", Destination = "HI", Triggers = Goto_HI_Triggers)
-
-Goto_AW_Triggers = ["Retry_icon", "At_AW_Icon", "Zoom_In_Icon", "World_Map_Icon"]
-
-Goto_AW = Goto_Goal(World_Map_Target = "AW_Icon", Destination = "AW", Triggers = Goto_AW_Triggers)
-
-
-Stay_Inn_Triggers = ["Retry_icon", "Inn_Stay_Icon", "Inn_Eco_Room_icon", "OK_icon", "Refilled_Icon",
-                    "Was_Learned_Icon", "Close_lvl_up", "Level_Up_Next_Icon", "Inn_Icon"]
-
-Stay_Inn = Goal(Triggers = Stay_Inn_Triggers)
-
-
-All_Triggers = {
-
-        # Generic Triggers
-        "Retry_icon" : Goal.Network_Retry,    # **kwargs using get to pass specific args to the function
-
-        # Generic Dungeon Triggers
-        "In_Dungeon_Icon" : Zone_Goal.In_Zone,
-        "Map_Open_Icon" : Zone_Goal.Nav_Zone_Map,
-        "Open_Chest_Icon" : Goal.Safe_Click,
-        "Yuzu_Icon" : Goal.Safe_Click,       # Chest opener
-        "Chest_Trapped_Icon" : Zone_Goal.Disarm_Chest,
-        "Defend_Icon" : Zone_Goal.Enable_Auto_Battle,
-
-        # Specific Dungeon triggers
-        "Ghost_Castle_Entrance_Icon" : Zone_Goal.Zone_Menu,
-        "You_Received" : Zone_Goal.Check_Received,
-        "AW_B1F_Entrance" : Zone_Goal.Zone_Menu,
-        
-        # Generic Map Triggers
-        "World_Map_Icon" : Goal.Safe_Click,
-        "Zoom_In_Icon" : Goto_Goal.Nav_World_Map,
-        
-        # Goto Specific Triggers
-        
-        "Open_World_Map_Icon" : Goal.Safe_Click,
-        "At_GC_Icon" : lambda self: Goto_Goal.At_Location(self, "GC"),
-        "At_AW_Icon" :  lambda self: Goto_Goal.At_Location(self, "AW"),
-        "At_HI_Icon" : lambda self: Goto_Goal.At_Location(self, "HI"),
-        "At_NH_Icon" : lambda self: Goto_Goal.At_Location(self, "NH"),
-        
-        
-        # Inn Specific Triggers
-        "Inn_Icon" : Goal.At_Inn,
-        "Inn_Stay_Icon" : Goal.Inn_Menu,
-        "Inn_Eco_Room_icon" : Goal.Safe_Click,
-        "OK_icon" : Goal.Safe_Click,
-        "Refilled_Icon" : Goal.Staying_Inn,
-        "Was_Learned_Icon" : Goal.Safe_Click,
-        "Close_lvl_up" : Goal.Safe_Click,
-        "Level_Up_Next_Icon" : Goal.Safe_Click}
-
-

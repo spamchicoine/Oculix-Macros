@@ -3,9 +3,10 @@ Settings.WaitScanRate = 3
 Settings.MinSimilarity = 0.7
 Settings.MoveMouseDelay = 0.5
 
-    
-icon = s.exists("MC_Map_Icon_0.png", 3)
-icon.highlight(1)
+from Config import *
+print(screen)
+#icon = s.exists("MC_Map_Icon_0.png", 3)
+#icon.highlight(1)
 
 #Park_Offsets = [0, -70]
 

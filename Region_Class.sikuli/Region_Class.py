@@ -1,0 +1,7 @@
+class Zone_Region():
+
+    def __init__(self, Region_Icon, Park_Offsets = None, Ore_Deposits = None, Ore_Offsets = None):
+        self.Region_Icon = Region_Icon
+        self.Park_Offsets = Park_Offsets
+        self.Ore_Deposits = Ore_Deposits
+        self.Ore_Offsets = Ore_Offsets

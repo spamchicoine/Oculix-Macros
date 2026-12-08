@@ -1,7 +1,7 @@
 
 # Globals
-screen = Screen(1)
-m = True
+screen = Screen(0)
+m = False
 
 Set_Sheli = False
 Sheli_Order = 2

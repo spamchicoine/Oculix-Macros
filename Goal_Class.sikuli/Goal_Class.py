@@ -44,7 +44,7 @@ class Goal(object):
 		while self.icon != None:
 			self.icon.highlight(1).click()
 			time.sleep(2)
-			self.icon = s.exists("Retry_icon.png", 1)
+			self.icon = self.S.exists("Retry_icon.png", 1)
 
 		print("Disconnect cleared")
 		return

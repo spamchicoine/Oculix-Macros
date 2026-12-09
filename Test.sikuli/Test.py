@@ -1,14 +1,15 @@
+import time
 
 Settings.WaitScanRate = 3
 Settings.MinSimilarity = 0.7
 Settings.MoveMouseDelay = 0.5
 
-from Config import *
-print(screen)
-#icon = s.exists("MC_Map_Icon_0.png", 3)
-#icon.highlight(1)
+#screen.exists("Open_World_Map_Icon"+".png",1).highlight(1)
 
-#Park_Offsets = [0, -70]
+lol = Norm_Region(0.23, 0.1, 0.53, 0.8)
+lol.highlight(1)
 
-#click(Location(icon.getCenter().x + Park_Offsets[0], icon.getCenter().y + Park_Offsets[1]))
+i_t = time.time()
 
+while False:
+	Stay_Inn.Loop()

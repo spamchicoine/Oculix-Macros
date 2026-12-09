@@ -1,0 +1,36 @@
+# Generic Triggers
+Network_Retry = Trigger(icon = "Retry_icon", func = Goal.Network_Retry, area = Norm_Region(0.3, 0.5, 0.4, 0.2))
+
+# Generic Zone Triggers
+In_Dungeon = Trigger(icon = "In_Dungeon_Icon", func = Zone_Goal.In_Zone, area = Norm_Region(0.90, 0.22, 0.1, 0.05))
+Map_Open = Trigger(icon = "Map_Open_Icon", func = Zone_Goal.Nav_Zone_Map, area = Norm_Region(0.45, 0.87, 0.1, 0.1))
+Open_Chest = Trigger(icon = "Open_Chest_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.4, 0.77, 0.2, 0.1))
+Chest_Opener = Trigger(icon = "Yuzu_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.35, 0.65, 0.3, 0.3)) 				# Chest opener
+Chest_Trapped = Trigger(icon = "Chest_Trapped_Icon", func = Zone_Goal.Disarm_Chest, area = Norm_Region(0.32, 0.1, 0.1, 0.1))
+Defend = Trigger(icon = "Defend_Icon", func = Zone_Goal.Enable_Auto_Battle, area = Norm_Region(0.47, 0.72, 0.1, 0.1))
+
+# Specific Zone triggers
+Ghost_Castle_Entrance = Trigger(icon = "Ghost_Castle_Entrance_Icon", func = Zone_Goal.Zone_Menu, area = Norm_Region(0.45, 0.36, 0.25, 0.1))
+You_Received = Trigger(icon = "You_Received", func = Zone_Goal.Check_Received, area = Norm_Region(0.35, 0.45, 0.2, 0.1))
+AW_B1F_Entrance = Trigger(icon = "AW_B1F_Entrance", func = Zone_Goal.Zone_Menu, area = Norm_Region(0.45, 0.53, 0.25, 0.1))
+
+# Generic Goto Triggers
+World_Map = Trigger(icon = "World_Map_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.57, 0.9, 0.1, 0.1))
+Zoom_In = Trigger(icon = "Zoom_In_Icon", func = Goto_Goal.Nav_World_Map, area = Norm_Region(0.84, 0.76, 0.1, 0.1))
+
+# Specific Goto Triggers
+Open_World_Map = Trigger(icon = "Open_World_Map_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.45, 0.6, 0.25, 0.1))
+At_GC = Trigger(icon = "At_GC_Icon", func = lambda self: Goto_Goal.At_Location(self, "GC"), area = Norm_Region(0.35, 0.04, 0.3, 0.15))
+At_AW = Trigger(icon = "At_AW_Icon", func = lambda self: Goto_Goal.At_Location(self, "AW"), area = Norm_Region(0.35, 0.04, 0.3, 0.15))
+At_HI = Trigger(icon = "At_HI_Icon", func = lambda self: Goto_Goal.At_Location(self, "HI"), area = Norm_Region(0.4, 0.55, 0.1, 0.15))
+At_NH = Trigger(icon = "At_NH_Icon", func = lambda self: Goto_Goal.At_Location(self, "NH"), area = Norm_Region(0.34, 0.45, 0.1, 0.15))
+
+# Inn Specific Triggers
+Inn = Trigger(icon = "Inn_Icon", func = Goal.At_Inn, area = Norm_Region(0.25, 0.25, 0.5, 0.5))
+Inn_Stay = Trigger(icon = "Inn_Stay_Icon", func = Goal.Inn_Menu, area = Norm_Region(0.48, 0.43, 0.25, 0.1))
+Inn_Eco_Room = Trigger(icon = "Inn_Eco_Room_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.46, 0.44, 0.2, 0.1))
+OK = Trigger(icon = "OK_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.5, 0.6, 0.1, 0.1))
+Refilled = Trigger(icon = "Refilled_Icon", func = Goal.Staying_Inn, area = Norm_Region(0.35, 0.4, 0.3, 0.3))
+Was_Learned = Trigger(icon = "Was_Learned_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.43, 0.61, 0.1, 0.1))
+Close_lvl_up = Trigger(icon = "Close_lvl_up", func = lambda self: click(self.icon), area = Norm_Region(0.04, 0.9, 0.1, 0.1))
+Level_Up_Next = Trigger(icon = "Level_Up_Next_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.04, 0.9, 0.1, 0.1))

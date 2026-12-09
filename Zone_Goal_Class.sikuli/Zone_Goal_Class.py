@@ -62,7 +62,7 @@ class Zone_Goal(Goal):
         
         Settings.MinSimilarity = 0.7
         print("Checking for region", self.Current_Region.Region_Icon)
-        Reg = self.S.exists(self.Current_Region.Region_Icon, 2)
+        Reg = Norm_Region(0.23, 0.1, 0.53, 0.8).exists(self.Current_Region.Region_Icon, 2)
         
         if Reg != None:
             Reg.highlight(1)
@@ -89,7 +89,7 @@ class Zone_Goal(Goal):
                 # Go to region park position
                 Settings.MinSimilarity = 0.95
                 for i in self.MC_Map_Icons:
-                    self.icon = self.S.exists(i,0)
+                    self.icon = Norm_Region(0.23, 0.1, 0.53, 0.8).exists(i,0)
                             
                     if self.icon != None:
                         self.icon.highlight(1)

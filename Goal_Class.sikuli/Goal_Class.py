@@ -11,7 +11,7 @@ class Goal(object):
 	def Loop(self):
 		self.Goal_Completed = False
 		self.Stayed_Inn = False
-
+		
 		while not self.Goal_Completed:    # Iterate over possible scenarios and respond accordingly with the respective function
 			self.State_Loop()
 
@@ -22,13 +22,14 @@ class Goal(object):
 	def State_Loop(self):
 		for trig in self.Triggers:
 			Settings.MinSimilarity = 0.8
-			self.icon = self.S.exists(trig+".png",0)
+			self.icon = trig.area.exists(trig.icon,0)
 
 			if self.icon is not None:    # Check if scenario is present
 				self.icon.highlight(1)
 				print("Found", trig)
 
-				All_Triggers[trig](self)
+				trig.func(self)
+				time.sleep(1)
             
                 
 		return
@@ -56,7 +57,7 @@ class Goal(object):
 
 		else:
 			print("Enter Inn")
-			self.icon.highlight(1).click()
+			self.icon.click()
 			
 		return
 

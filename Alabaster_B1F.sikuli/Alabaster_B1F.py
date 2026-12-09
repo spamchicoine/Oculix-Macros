@@ -1,6 +1,6 @@
-Alabaster_B1F_Triggers = ["Retry_icon", "In_Dungeon_Icon", "Map_Open_Icon", "Open_Chest_Icon",
-                          "Yuzu_Icon", "Chest_Trapped_Icon", "AW_B1F_Entrance",
-                          "Defend_Icon"]
+Alabaster_B1F_Triggers = [Network_Retry, In_Dungeon, Map_Open, Open_Chest,
+                          Chest_Opener, Chest_Trapped, AW_B1F_Entrance,
+                          Defend]
 
 Alabaster_B1F_Regions = [
     Zone_Region(Region_Icon = "Alabaster_B1F_Region_0", Park_Offsets = [-110, -110]),

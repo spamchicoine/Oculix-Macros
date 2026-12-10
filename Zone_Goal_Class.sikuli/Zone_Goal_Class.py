@@ -70,9 +70,11 @@ class Zone_Goal(Goal):
             Settings.MinSimilarity = 0.9
             print("Checking for chests in region", self.Current_Region.Region_Icon)
             self.icon = Reg.exists("Chest_Icon.png",2)
+                  
             Settings.MinSimilarity = 0.7
     
             if self.icon is not None:
+                
                 print("Found chest in region", self.Current_Region)
                 self.icon.click()
                 
@@ -91,7 +93,8 @@ class Zone_Goal(Goal):
                 for i in self.MC_Map_Icons:
                     self.icon = Norm_Region(0.23, 0.1, 0.53, 0.8).exists(i,0)
                             
-                    if self.icon != None:
+                    if (self.icon != None) and (self.icon.getScore() <= 1.0):
+                        print(self.icon.getScore(),"yoyo")
                         self.icon.highlight(1)
                         
                         if self.icon.contains(Location(Reg.getCenter().x + self.Current_Region.Park_Offsets[0], Reg.getCenter().y + self.Current_Region.Park_Offsets[1])):

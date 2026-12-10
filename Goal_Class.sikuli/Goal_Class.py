@@ -20,13 +20,13 @@ class Goal(object):
 		return
     
 	def State_Loop(self):
-		for trig in self.Triggers:
+		for trig in (self.Triggers + Global_Triggers):
 			Settings.MinSimilarity = 0.8
 			self.icon = trig.area.exists(trig.icon,0)
 
 			if self.icon is not None:    # Check if scenario is present
 				self.icon.highlight(1)
-				print("Found", trig)
+				print("Found", trig.icon)
 
 				trig.func(self)
 				time.sleep(1)

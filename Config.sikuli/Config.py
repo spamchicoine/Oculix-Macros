@@ -2,8 +2,8 @@ import os
 import time
 
 # Globals
-screen = Screen(0)
-m = False
+screen = Screen(1)
+m = True
 
 Set_Sheli = False
 Sheli_Order = 2

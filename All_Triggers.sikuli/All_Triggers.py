@@ -1,5 +1,8 @@
 # Generic Triggers
-Network_Retry = Trigger(icon = "Retry_icon", func = Goal.Network_Retry, area = Norm_Region(0.3, 0.5, 0.4, 0.2))
+Network_Retry = Trigger(icon = "Retry_icon", func = lambda self: click(self.icon), area = Norm_Region(0.3, 0.5, 0.4, 0.2))
+To_Title = Trigger(icon = "To_Title_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.3, 0.5, 0.4, 0.2))
+At_Title = Trigger(icon = "At_Title_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.45, 0.3, 0.1, 0.15))
+At_Disclaimer = Trigger(icon = "At_Disclaimer_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.35, 0.35, 0.3, 0.23))
 
 # Generic Zone Triggers
 In_Dungeon = Trigger(icon = "In_Dungeon_Icon", func = Zone_Goal.In_Zone, area = Norm_Region(0.90, 0.22, 0.1, 0.05))

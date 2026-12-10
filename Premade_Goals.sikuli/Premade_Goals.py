@@ -1,14 +1,17 @@
+# Triggers that are always checked
+Global_Triggers = [Network_Retry, To_Title, At_Title, At_Disclaimer]
+
 # Premade Goals Trigger Lists
 
-Goto_NH_Triggers = [Network_Retry, Open_World_Map, Zoom_In, At_NH]
+Goto_NH_Triggers = [Open_World_Map, Zoom_In, At_NH]
 
-Goto_GC_Triggers = [Network_Retry, At_GC, Zoom_In, World_Map]
+Goto_GC_Triggers = [At_GC, Zoom_In, World_Map]
 
-Goto_HI_Triggers = [Network_Retry, Open_World_Map, Zoom_In, At_HI]
+Goto_HI_Triggers = [Open_World_Map, Zoom_In, At_HI]
 
-Goto_AW_Triggers = [Network_Retry, At_AW, Zoom_In, World_Map]
+Goto_AW_Triggers = [At_AW, Zoom_In, World_Map]
 
-Stay_Inn_Triggers = [Network_Retry, Inn_Stay, Inn_Eco_Room, OK, Refilled,
+Stay_Inn_Triggers = [Inn_Stay, Inn_Eco_Room, OK, Refilled,
                      Was_Learned, Close_lvl_up, Level_Up_Next, Inn]
 
 # Premade Goals

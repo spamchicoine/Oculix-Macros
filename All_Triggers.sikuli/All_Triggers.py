@@ -3,6 +3,8 @@ Network_Retry = Trigger(icon = "Retry_icon", func = lambda self: click(self.icon
 To_Title = Trigger(icon = "To_Title_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.3, 0.5, 0.4, 0.2))
 At_Title = Trigger(icon = "At_Title_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.45, 0.3, 0.1, 0.15))
 At_Disclaimer = Trigger(icon = "At_Disclaimer_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.35, 0.35, 0.3, 0.23))
+#Start_Download = Trigger(icon = "Start_Download_Icon", func = lambda self: click(self.icon), area = Norm_Region())
+Announcement = Trigger(icon = "Announcement_Icon", func = lambda : click(Location(Norm_X(0.5), Norm_Y(0.94))), area = Norm_Region(0.45, 0.9, 0.1, 0.1))
 
 # Generic Zone Triggers
 In_Dungeon = Trigger(icon = "In_Dungeon_Icon", func = Zone_Goal.In_Zone, area = Norm_Region(0.90, 0.22, 0.1, 0.05))
@@ -13,7 +15,7 @@ Chest_Trapped = Trigger(icon = "Chest_Trapped_Icon", func = Zone_Goal.Disarm_Che
 Defend = Trigger(icon = "Defend_Icon", func = Zone_Goal.Enable_Auto_Battle, area = Norm_Region(0.47, 0.72, 0.1, 0.1))
 
 # Specific Zone triggers
-Ghost_Castle_Entrance = Trigger(icon = "Ghost_Castle_Entrance_Icon", func = Zone_Goal.Zone_Menu, area = Norm_Region(0.45, 0.36, 0.25, 0.1))
+Ghost_Castle_Entrance = Trigger(icon = "GC_Entrance_Icon", func = Zone_Goal.Zone_Menu, area = Norm_Region(0.45, 0.36, 0.25, 0.1))
 You_Received = Trigger(icon = "You_Received", func = Zone_Goal.Check_Received, area = Norm_Region(0.35, 0.45, 0.2, 0.1))
 AW_B1F_Entrance = Trigger(icon = "AW_B1F_Entrance", func = Zone_Goal.Zone_Menu, area = Norm_Region(0.45, 0.53, 0.25, 0.1))
 
@@ -31,7 +33,7 @@ At_NH = Trigger(icon = "At_NH_Icon", func = lambda self: Goto_Goal.At_Location(s
 # Inn Specific Triggers
 Inn = Trigger(icon = "Inn_Icon", func = Goal.At_Inn, area = Norm_Region(0.25, 0.25, 0.5, 0.5))
 Inn_Stay = Trigger(icon = "Inn_Stay_Icon", func = Goal.Inn_Menu, area = Norm_Region(0.48, 0.43, 0.25, 0.1))
-Inn_Eco_Room = Trigger(icon = "Inn_Eco_Room_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.46, 0.44, 0.2, 0.1))
+Inn_Eco_Room = Trigger(icon = "Inn_Eco_Room_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.48, 0.4, 0.15, 0.25))
 OK = Trigger(icon = "OK_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.5, 0.6, 0.1, 0.1))
 Refilled = Trigger(icon = "Refilled_Icon", func = Goal.Staying_Inn, area = Norm_Region(0.35, 0.4, 0.3, 0.3))
 Was_Learned = Trigger(icon = "Was_Learned_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.43, 0.61, 0.1, 0.1))

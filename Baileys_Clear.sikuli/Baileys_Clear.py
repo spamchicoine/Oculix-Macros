@@ -1,6 +1,6 @@
-Baileys_Triggers = ["Retry_icon", "In_Dungeon_Icon", "Map_Open_Icon", "Open_Chest_Icon",
-                    "Yuzu_Icon", "Chest_Trapped_Icon", "Ghost_Castle_Entrance_Icon", "You_Received",
-                    "Defend_Icon"]
+Baileys_Triggers = [ Ghost_Castle_Entrance, You_Received,
+					In_Dungeon, Map_Open, Open_Chest,
+					Chest_Opener, Chest_Trapped, Defend]
 
 Baileys_Regions = [
     Zone_Region(Region_Icon = "Baileys_Region_0", Park_Offsets = [-20, 50], Ore_Deposits = "Baileys_Ore_Deposit_0", Ore_Offsets = [200, 160]),

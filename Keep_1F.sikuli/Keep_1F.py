@@ -1,0 +1,18 @@
+Keep_1F_Triggers = [Keep_1F, You_Received,
+					In_Dungeon, Map_Open, Open_Chest,
+					Chest_Opener, Chest_Trapped, Defend]
+
+Baileys_Regions = [
+    Zone_Region(Region_Icon = "Keep_1F_Region_0", Park_Offsets = [-55, 0], Ore_Deposits = "Keep_1F_Ore_Deposit_0", Ore_Offsets = [125, 0], Ore_Socket = "Ore_Socket_Keep_1F_0"),
+    Zone_Region(Region_Icon = "Keep_1F_Region_1", Park_Offsets = [0, 50]), Ore_Deposits = "Keep_1F_Ore_Deposit_1", Ore_Offsets = [125, 0], Ore_Socket = "Ore_Socket_Keep_1F_1"),
+    Zone_Region(Region_Icon = "Keep_1F_Region_2", Park_Offsets = [-35, -20], Ore_Deposits = "Baileys_Ore_Deposit_1", Ore_Offsets = [60, 200]),
+    Zone_Region(Region_Icon = "Keep_1F_Region_3", Park_Offsets = [35, -20], Ore_Deposits = "Baileys_Ore_Deposit_1", Ore_Offsets = [275, 205]),
+    Zone_Region(Region_Icon = "Keep_1F_Region_4", Park_Offsets = [0, 0])]
+
+Clear_Baileys = Zone_Goal(Triggers = Baileys_Triggers, Regions = Baileys_Regions)
+
+Baileys_Macro = [Clear_Baileys]*3 + [Goto_NH, Stay_Inn, Goto_GC]
+
+while True:
+    for goal in Baileys_Macro:
+        goal.Loop()

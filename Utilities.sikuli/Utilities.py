@@ -17,6 +17,3 @@ def Norm_Region(x = 0, y = 0, w = 0, h = 0):
 					int(rect.width*w), 
 					int(rect.height*h))
 
-def Safe_Exists(icon):
-	#TODO
-	return

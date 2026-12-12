@@ -7,10 +7,12 @@ class Goal(object):
 		self.Goal_Completed = False
 		self.Triggers = Triggers
 		self.Stayed_Inn = False
+		self.Bounty_Reset = False
 
 	def Loop(self):
 		self.Goal_Completed = False
 		self.Stayed_Inn = False
+		self.Bounty_Reset = False
 		
 		while not self.Goal_Completed:    # Iterate over possible scenarios and respond accordingly with the respective function
 			self.State_Loop()
@@ -22,26 +24,32 @@ class Goal(object):
 	def State_Loop(self):
 		for trig in (self.Triggers + Global_Triggers):
 			Settings.MinSimilarity = 0.8
-			self.icon = trig.area.exists(trig.icon,0)
+			self.Safe_Exists(trig)
+			#self.icon = trig.area.exists(trig.icon,0)
 
 			if self.icon is not None:    # Check if scenario is present
 				self.icon.highlight(1)
 				print("Found", trig.icon)
 
 				trig.func(self)
-				time.sleep(1)
+				time.sleep(3)
             
                 
 		return
 
-	def Safe_Click(self):
-		click(self.icon)
+	def Safe_Exists(self, trig):
+		jcon = trig.area.exists(trig.icon+".png", 0)
+		if (jcon != None) and (jcon.getScore() <= 1.0):
+			self.icon = jcon
+		else:
+			self.icon = None
 		return
+
 
 	def Network_Retry(self):
 		print("Retrying network connection")
 		
-		self.icon = self.S.exists("Retry_icon.png",1)
+		self.icon = Norm_Region(0.3, 0.5, 0.4, 0.2).exists("Retry_icon.png",1)
 		while self.icon != None:
 			self.icon.highlight(1).click()
 			time.sleep(2)
@@ -66,7 +74,7 @@ class Goal(object):
 
 		if self.Stayed_Inn:
 			print("Exit Inn Menu")
-			self.icon = self.S.exists("Inn_Exit_icon.png", 2)
+			self.icon = Norm_Region(0.53, 0.45, 0.15, 0.25).exists("Inn_Exit_icon.png", 2)
 			if self.icon is not None:
 				self.icon.highlight(1).click()
                         
@@ -81,3 +89,54 @@ class Goal(object):
 		self.icon.click()
 		print("Staying in Inn")
 		return
+
+	def At_Adv_Guild(self):
+		if self.Bounty_Reset:
+			print("Exited Adv Guild")
+			self.Goal_Completed = True
+			
+		else:
+			print("Entering Adv Guild")
+			self.icon.click()
+			
+		return
+
+	def Adv_Menu(self):
+		print("Adv Guild Menu")
+		
+		if self.Bounty_Reset:
+			self.icon = Norm_Region(0.53, 0.45, 0.15, 0.25).exists("Adv_Guild_Exit_Icon", 0)
+			if self.icon is not None:
+				print("Exiting Adv Guild")
+				self.icon.click()
+			
+		else:
+			print("Entering Requests")
+			self.icon.click()
+		
+		return
+
+
+	def Bounty_List(self):
+		print("Bounty List")
+		
+		if self.Bounty_Reset:
+			self.icon = Norm_Region(0.35, 0.95, 0.1, 0.05).exists("Bounty_List_Exit_Icon", 0)
+
+			if self.icon is not None:
+				print("Exiting Bounty List")
+				self.icon.click()
+		else:
+			print("Entering Bounty Wheel")
+			self.icon.click()
+
+	def Bounty_Wheel(self):
+		print("Bounty Wheel")
+		self.icon.click()
+		self.icon = Norm_Region(0.45, 0.95, 0.1, 0.05).exists("Bounty_Start_Over_Icon", 0)
+		if self.icon is not None:
+			print("Reseting Bounties")
+			self.Bounty_Reset = True
+			time.sleep(1)
+			self.icon.click()
+		

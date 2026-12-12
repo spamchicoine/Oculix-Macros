@@ -16,6 +16,7 @@ Defend = Trigger(icon = "Defend_Icon", func = Zone_Goal.Enable_Auto_Battle, area
 
 # Specific Zone triggers
 Ghost_Castle_Entrance = Trigger(icon = "GC_Entrance_Icon", func = Zone_Goal.Zone_Menu, area = Norm_Region(0.45, 0.36, 0.25, 0.1))
+Keep_1F = Trigger(icon = "Keep_1F_Icon", func = Zone_Goal.Zone_Menu, area = Norm_Region(0.5, 0.47, 0.15, 0.1))
 You_Received = Trigger(icon = "You_Received", func = Zone_Goal.Check_Received, area = Norm_Region(0.35, 0.45, 0.2, 0.1))
 AW_B1F_Entrance = Trigger(icon = "AW_B1F_Entrance", func = Zone_Goal.Zone_Menu, area = Norm_Region(0.45, 0.53, 0.25, 0.1))
 
@@ -39,3 +40,14 @@ Refilled = Trigger(icon = "Refilled_Icon", func = Goal.Staying_Inn, area = Norm_
 Was_Learned = Trigger(icon = "Was_Learned_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.43, 0.61, 0.1, 0.1))
 Close_lvl_up = Trigger(icon = "Close_lvl_up", func = lambda self: click(self.icon), area = Norm_Region(0.04, 0.9, 0.1, 0.1))
 Level_Up_Next = Trigger(icon = "Level_Up_Next_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.04, 0.9, 0.1, 0.1))
+
+# Adventurer's Guild Triggers
+Adv_Guild = Trigger(icon = "Adv_Guild_Icon", func = Goal.At_Adv_Guild, area = Norm_Region(0.25, 0.25, 0.5, 0.5))
+Adv_Guild_Request = Trigger(icon = "Adv_Guild_Request_Icon", func = Goal.Adv_Menu, area = Norm_Region(0.51, 0.15, 0.2, 0.1))
+#Adv_Guild_Request_Tabs = Trigger(icon = "Adv_Guild_Grade_Exam_Tab_Icon", func = Goal.Adv_Request_Tabs, area = Norm_Region(0.25, 0.25, 0.5, 0.5))	# Not needed as if we select the bounty tab it will save 
+Adv_Guild_Bounty_Reset = Trigger(icon = "Bounty_Reset_Icon", func = Goal.Bounty_List, area = Norm_Region(0.6, 0.95, 0.05, 0.05))
+Adv_Guild_Bounty_Wheel = Trigger(icon = "Bounty_Select_All_Icon", func = Goal.Bounty_Wheel, area = Norm_Region(0.49, 0.79, 0.1, 0.07))
+
+
+
+

@@ -5,6 +5,7 @@ class Zone_Goal(Goal):
         self.Regions = Regions
         self.Region_Clear = False
         self.Entered_Zone = False
+        self.Current_Region = None
         self.MC_Map_Icons = ["MC_Map_Icon_0", "MC_Map_Icon_1", "MC_Map_Icon_2", "MC_Map_Icon_3"]
 
     def Loop(self):
@@ -147,7 +148,7 @@ class Zone_Goal(Goal):
             if Ore_Deposit is None:
                 print("Ore deposit not detected")
                 Settings.MinSimilarity = 0.7
-                Ore_Socket = self.S.exists("Ore_Socket.png",d)
+                Ore_Socket = self.S.exists(self.Current_Region.Ore_Socket,d)
                 if Ore_Socket != None:
                     Ore_Socket.highlight(1)
                     print("Ore Socket Detected")

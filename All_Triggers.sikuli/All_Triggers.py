@@ -3,7 +3,7 @@ Network_Retry = Trigger(icon = "Retry_icon", func = lambda self: click(self.icon
 To_Title = Trigger(icon = "To_Title_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.3, 0.5, 0.4, 0.2))
 At_Title = Trigger(icon = "At_Title_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.45, 0.3, 0.1, 0.15))
 At_Disclaimer = Trigger(icon = "At_Disclaimer_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.35, 0.35, 0.3, 0.23))
-#Start_Download = Trigger(icon = "Start_Download_Icon", func = lambda self: click(self.icon), area = Norm_Region())
+Start_Download = Trigger(icon = "Start_Download_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.43, 0.57, 0.15, 0.1))
 Announcement = Trigger(icon = "Announcement_Icon", func = lambda : click(Location(Norm_X(0.5), Norm_Y(0.94))), area = Norm_Region(0.45, 0.9, 0.1, 0.1))
 
 # Generic Zone Triggers

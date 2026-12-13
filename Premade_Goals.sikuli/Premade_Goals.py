@@ -1,5 +1,5 @@
 # Triggers that are always checked
-Global_Triggers = [Network_Retry, To_Title, At_Title, 
+Global_Triggers = [Network_Retry, To_Title, At_Title,
                     At_Disclaimer, Announcement, Start_Download]
 
 # Premade Goals Trigger Lists
@@ -12,11 +12,14 @@ Goto_HI_Triggers = [Open_World_Map, Zoom_In, At_HI]
 
 Goto_AW_Triggers = [At_AW, Zoom_In, World_Map]
 
-Stay_Inn_Triggers = [Inn_Stay, Inn_Eco_Room, OK, Refilled, Was_Learned, Close_lvl_up, 
-					Level_Up_Next, Inn]
+Goto_Abyss_1_Triggers = []
+
+Stay_Inn_Triggers = [Inn_Stay, Inn_Eco_Room, OK, Refilled, Was_Learned, Close_lvl_up,
+                    Level_Up_Next, Inn]
 
 Reset_Bounty_Trigger_List = [Adv_Guild, Adv_Guild_Request, Adv_Guild_Bounty_Reset,
-							Adv_Guild_Bounty_Wheel]
+                            Adv_Guild_Bounty_Wheel]
+
 
 # Premade Goals
 

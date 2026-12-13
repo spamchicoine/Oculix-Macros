@@ -4,19 +4,18 @@ Settings.WaitScanRate = 3
 Settings.MinSimilarity = 0.7
 Settings.MoveMouseDelay = 0.5
 
+icon = screen.exists("B7F_Icon", 0)
+icon.highlight(1)
 
-#icon = Norm_Region(0.35, 0.95, 0.1, 0.05).exists("Bounty_List_Exit_Icon", 0)
-#icon.highlight(1)
+#Ore_Offset = [-145, 90]
+#screen.click(Location(icon.getCenter().x + Ore_Offset[0], icon.getCenter().y + Ore_Offset[1]))
 
-#Park_Offset = [0, 50]
+print(Get_Norm_Region(icon))
 
-#screen.click(Location(icon.getCenter().x + Park_Offset[0], icon.getCenter().y + Park_Offset[1]))
+lol = Norm_Region(0.51, 0.49, 0.13, 0.06)
 
-#lol = Norm_Region(0.49, 0.79, 0.1, 0.07)
 #lol = Location(Norm_X(0.5), Norm_Y(0.94))
-#lol.highlight(1)
+lol.highlight(1)
 
-i_t = time.time()
-
-while True:
-	Reset_Bounty.Loop()
+while False:
+    Reset_Bounty.Loop()

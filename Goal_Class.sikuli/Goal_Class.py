@@ -132,7 +132,7 @@ class Goal(object):
             time.sleep(1)
             self.icon.click()
 
-    def At_RCL_Dungeons:
+    def At_RCL_Dungeons():
         return
 
     def Edge_of_Town():

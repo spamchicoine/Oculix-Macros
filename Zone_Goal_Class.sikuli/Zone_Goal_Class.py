@@ -1,6 +1,5 @@
 class Zone_Goal(Goal):
 
-    Stop_Distance = 0
 
     def __init__(self, Triggers = None, Regions = None):
         super(Zone_Goal, self).__init__(Triggers)
@@ -67,7 +66,7 @@ class Zone_Goal(Goal):
 
     def Nav_Zone_Map(self):
 
-        Settings.MinSimilarity = 0.8
+        Settings.MinSimilarity = 0.7
         print("Checking for region", self.Current_Region.Region_Icon)
         self.Current_Region_Icon = Norm_Region(0.23, 0.1, 0.53, 0.8).exists(self.Current_Region.Region_Icon, 2)
 
@@ -251,9 +250,10 @@ class Zone_Goal(Goal):
             s_t = time.time()
             flag = True
             while flag:
-                Disarm_Marker = Safe_Exists( Disarm_Region, "Disarm_Marker",0)
+                Disarm_Marker = Safe_Exists(Disarm_Region, "Disarm_Marker",0)
                 if Disarm_Marker:
                     print(Disarm_Marker)
+                    
                     if Disarm_Marker.x <= left:
                         print("At left", Disarm_Marker.x)
                         flag = False
@@ -268,7 +268,7 @@ class Zone_Goal(Goal):
                 Disarm_Marker = Safe_Exists(Disarm_Region, "Disarm_Marker",0)
                 if Disarm_Marker:
                     print(Disarm_Marker)
-
+                    
                     if Disarm_Marker.x >= center:
                         self.S.click(Location(950 + m*self.S.x, 650 - 100*m))
 
@@ -281,7 +281,7 @@ class Zone_Goal(Goal):
                         if icon is None:
                             return
 
-                        Disarm_Marker = Safe_Exists(Disarms_Left_Region, "Disarm_Marker",1)
+                        Disarm_Marker = Safe_Exists(Disarm_Region, "Disarm_Marker",1)
 
                         if Disarm_Marker != None:
                             Stop_Gap = Disarm_Marker.x - ncenter
@@ -302,7 +302,8 @@ class Zone_Goal(Goal):
             if jcon is None:
                 jcon = Safe_Exists(Disarms_Left_Region, "1_Disarms_Left", 2)
                 
-        if icon != None or jcon != None:
+        if jcon != None:
+            jcon.highlight(1)
 
             s_t = time.time()
             flag = True
@@ -310,6 +311,7 @@ class Zone_Goal(Goal):
                 Disarm_Marker = Safe_Exists(Disarm_Region, "Disarm_Marker",0)
                 if Disarm_Marker:
                     print(Disarm_Marker)
+                    
                     if Disarm_Marker.x <= left:
                         print("At left", Disarm_Marker.x)
                         flag = False
@@ -324,6 +326,7 @@ class Zone_Goal(Goal):
                 Disarm_Marker = Safe_Exists(Disarm_Region, "Disarm_Marker",0)
                 if Disarm_Marker:
                     print(Disarm_Marker)
+                    
                     if Disarm_Marker.x >= Stop_Distance:
                         self.S.click(Location(950 + m*self.S.x, 650 - 100*m))
                         print("At stop point", Disarm_Marker.x)

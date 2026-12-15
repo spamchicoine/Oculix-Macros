@@ -4,9 +4,9 @@ Global_Triggers = [Network_Retry, To_Title, At_Title,
 
 # Premade Goals Trigger Lists
 
-Goto_NH_Triggers = [Open_World_Map, World_Map, Zoom_In, At_NH]
+Goto_NH_Triggers = [Open_World_Map, World_Map, Zoom_In, At_NH, At_GC]
 
-Goto_GC_Triggers = [Open_World_Map, World_Map, Zoom_In, At_GC]
+Goto_GC_Triggers = [Open_World_Map, World_Map, Zoom_In, At_NH, At_GC]
 
 Goto_HI_Triggers = [Open_World_Map, World_Map, Zoom_In, At_HI]
 

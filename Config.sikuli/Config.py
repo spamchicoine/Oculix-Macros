@@ -5,10 +5,12 @@ import time
 screen = Screen(1)
 m = True
 
+Chest_Opener = "MC_Name"
+Disarm_Attempts = 4
+
 Set_Sheli = False
 Sheli_Order = 2
 d = 10
-Stop_Distance = 0
 
 runScript("Load_Dependancies")
 

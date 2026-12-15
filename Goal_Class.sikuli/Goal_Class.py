@@ -33,7 +33,9 @@ class Goal(object):
 
                 trig.func(self)
                 time.sleep(3)
-
+                
+            if self.Goal_Completed:
+                break
 
         return
 
@@ -131,12 +133,10 @@ class Goal(object):
             self.Bounty_Reset = True
             time.sleep(1)
             self.icon.click()
-
-    def At_RCL_Dungeons():
+            
+    def Completed_Bounty(self):
         return
 
-    def Edge_of_Town():
-        return
-
-    def At_Abyss_1():
+    def At_A1():
+        self.Goal_Completed = True
         return

@@ -17,8 +17,8 @@ def Norm_Region(x = 0, y = 0, w = 0, h = 0):
                     int(rect.width*w),
                     int(rect.height*h))
 
-def Safe_Exists(area, icon):
-    jcon = area.exists(icon+".png", 0)
+def Safe_Exists(area, icon, t=0):
+    jcon = area.exists(icon+".png", t)
     if (jcon != None) and (jcon.getScore() <= 1.0):
         return jcon
 
@@ -30,9 +30,6 @@ def Get_Norm_Region(icon):
     
     x = icon.getRect().x - Safe_X(0)
     y = icon.getRect().y - Safe_Y(0)
-    
-    print(screen_w, screen_h)
-    print(icon.getRect().width, icon.getRect().height)
 
     return (x / screen_w,
             y / screen_h, 

@@ -1,11 +1,14 @@
 class Zone_Goal(Goal):
 
+    Stop_Distance = 0
+
     def __init__(self, Triggers = None, Regions = None):
         super(Zone_Goal, self).__init__(Triggers)
         self.Regions = Regions
         self.Region_Clear = False
         self.Entered_Zone = False
         self.Current_Region = None
+        self.Region_Index = None
         self.Current_Region_Icon = None
         self.MC_Map_Icons = ["MC_Map_Icon_0", "MC_Map_Icon_1", "MC_Map_Icon_2", "MC_Map_Icon_3"]
         self.MC_Map_Icon = None
@@ -13,9 +16,10 @@ class Zone_Goal(Goal):
     def Loop(self):
         self.Entered_Zone = False
 
-        for reg in self.Regions:    # Iterate over distinct regions within the dungeon
+        for i, reg in enumerate(self.Regions):    # Iterate over distinct regions within the dungeon
             self.Region_Clear = False
             self.Current_Region = reg
+            self.Region_Index = i
 
             while not self.Region_Clear:    # Iterate over possible scenarios and respond accordingly with the respective function
                 self.State_Loop()
@@ -63,11 +67,11 @@ class Zone_Goal(Goal):
 
     def Nav_Zone_Map(self):
 
-        Settings.MinSimilarity = 0.7
+        Settings.MinSimilarity = 0.8
         print("Checking for region", self.Current_Region.Region_Icon)
         self.Current_Region_Icon = Norm_Region(0.23, 0.1, 0.53, 0.8).exists(self.Current_Region.Region_Icon, 2)
 
-        if self.Current_Region_Icon != None:
+        if self.Current_Region_Icon is not None:
             self.Current_Region_Icon.highlight(1)
 
             print("Checking for chests in region", self.Current_Region.Region_Icon)
@@ -77,7 +81,15 @@ class Zone_Goal(Goal):
                 print("Call Goto_Park")
                 if self.Goto_Park():
                     print("Call Goto_Ore_Deposit")
-                    self.Goto_Ore_Deposit()
+                    self.Goto_Ore_Deposit() 
+
+        elif self.Current_Region.Zone_Move:
+            print("Checking if moved Zone", self.Regions[self.Region_Index+1].Region_Icon)
+            self.Current_Region_Icon = Norm_Region(0.23, 0.1, 0.53, 0.8).exists(self.Regions[self.Region_Index+1].Region_Icon, 2)
+            if self.Current_Region_Icon is not None:
+                print("Region", self.Current_Region.Region_Icon, "Clear")
+                self.Region_Clear = True
+        
 
         return
 
@@ -111,7 +123,7 @@ class Zone_Goal(Goal):
         x = Target.getCenter().x + Offsets[0]
         y = Target.getCenter().y + Offsets[1]
 
-        if self.MC_Map_Icon.contains(Location(x, y)):
+        if (self.MC_Map_Icon is not None) and (self.MC_Map_Icon.contains(Location(x, y))):
                     print("Already at position")
                     return True
 
@@ -134,6 +146,7 @@ class Zone_Goal(Goal):
 
         if Chest_Icon is not None:
             print("Found chest in region", self.Current_Region)
+            Chest_Icon.highlight(1)
             self.Auto_Move(Chest_Icon)
 
             time.sleep(1)
@@ -147,12 +160,12 @@ class Zone_Goal(Goal):
 
         while True:
 
-            Settings.MinSimilarity = 0.8
+            Settings.MinSimilarity = 0.7
             Ore_Deposit = self.S.exists(self.Current_Region.Ore_Deposits, 4)
 
             if Ore_Deposit is None:
                 print("Ore deposit not detected")
-                Settings.MinSimilarity = 0.7
+                Settings.MinSimilarity = 0.8
                 Ore_Socket = self.S.exists(self.Current_Region.Ore_Socket,d)
                 if Ore_Socket != None:
                     Ore_Socket.highlight(1)
@@ -226,14 +239,19 @@ class Zone_Goal(Goal):
         center = m*self.S.x + 960
         disarm = m*self.S.x + 1110
 
-        #icon = Disarms_Left_Region.exists("3_Disarms_Left.png", 2)
-        icon = Disarms_Left_Region.exists("2_Disarms_Left.png",2)
+ 
+        icon = Safe_Exists(Disarms_Left_Region, "4_Disarms_Left", 2)
+        if icon is None:
+            icon = Safe_Exists(Disarms_Left_Region, "3_Disarms_Left", 2)
+            if icon is None:
+                    icon = Safe_Exists(Disarms_Left_Region, "2_Disarms_Left", 2)
+                    
         if icon != None:
 
             s_t = time.time()
             flag = True
             while flag:
-                Disarm_Marker = Disarm_Region.exists("Disarm_Marker.png",0)
+                Disarm_Marker = Safe_Exists( Disarm_Region, "Disarm_Marker",0)
                 if Disarm_Marker:
                     print(Disarm_Marker)
                     if Disarm_Marker.x <= left:
@@ -247,7 +265,7 @@ class Zone_Goal(Goal):
 
             flag = True
             while flag:
-                Disarm_Marker = Disarm_Region.exists("Disarm_Marker.png",0)
+                Disarm_Marker = Safe_Exists(Disarm_Region, "Disarm_Marker",0)
                 if Disarm_Marker:
                     print(Disarm_Marker)
 
@@ -259,11 +277,11 @@ class Zone_Goal(Goal):
 
                         flag =  False
 
-                        icon = Disarms_Left_Region.exists("1_Disarms_Left.png",2)
+                        icon = Safe_Exists(Disarms_Left_Region, "3_Disarms_Left",2)
                         if icon is None:
                             return
 
-                        Disarm_Marker = Disarm_Region.exists("Disarm_Marker.png",1)
+                        Disarm_Marker = Safe_Exists(Disarms_Left_Region, "Disarm_Marker",1)
 
                         if Disarm_Marker != None:
                             Stop_Gap = Disarm_Marker.x - ncenter
@@ -277,15 +295,19 @@ class Zone_Goal(Goal):
                 if (time.time() - s_t) > 10:
                     print("Disarm timeout")
                     flag = False
-
-        #icon = Disarms_Left_Region.exists("2_Disarms_Left.png",2)
-        jcon = Disarms_Left_Region.exists("1_Disarms_Left.png", 2)
+                    
+        jcon = Safe_Exists(Disarms_Left_Region, "3_Disarms_Left",2)
+        if jcon is None:
+            jcon = Safe_Exists(Disarms_Left_Region, "2_Disarms_Left",2)
+            if jcon is None:
+                jcon = Safe_Exists(Disarms_Left_Region, "1_Disarms_Left", 2)
+                
         if icon != None or jcon != None:
 
             s_t = time.time()
             flag = True
             while flag:
-                Disarm_Marker = Disarm_Region.exists("Disarm_Marker.png",0)
+                Disarm_Marker = Safe_Exists(Disarm_Region, "Disarm_Marker",0)
                 if Disarm_Marker:
                     print(Disarm_Marker)
                     if Disarm_Marker.x <= left:
@@ -299,7 +321,7 @@ class Zone_Goal(Goal):
             s_t = time.time()
             flag = True
             while flag:
-                Disarm_Marker = Disarm_Region.exists("Disarm_Marker.png",0)
+                Disarm_Marker = Safe_Exists(Disarm_Region, "Disarm_Marker",0)
                 if Disarm_Marker:
                     print(Disarm_Marker)
                     if Disarm_Marker.x >= Stop_Distance:

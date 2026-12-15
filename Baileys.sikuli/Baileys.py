@@ -13,8 +13,6 @@ Clear_Baileys = Zone_Goal(Triggers = Baileys_Triggers, Regions = Baileys_Regions
 
 Baileys_Macro = [Clear_Baileys]*3 + [Goto_NH, Stay_Inn, Goto_GC]
 
-#Clear_Baileys.Goto_Ore_Deposit()
-
 while True:
     for goal in Baileys_Macro:
         goal.Loop()

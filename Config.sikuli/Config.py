@@ -9,8 +9,10 @@ Chest_Opener = "MC_Name"
 Disarm_Attempts = 4
 
 Set_Sheli = False
-Sheli_Order = 2
+Sheli_Order = 3
 d = 10
+
+Region_Similarity = 0.85
 
 runScript("Load_Dependancies")
 

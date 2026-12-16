@@ -66,7 +66,7 @@ class Zone_Goal(Goal):
 
     def Nav_Zone_Map(self):
 
-        Settings.MinSimilarity = 0.7
+        Settings.MinSimilarity = Region_Similarity
         print("Checking for region", self.Current_Region.Region_Icon)
         self.Current_Region_Icon = Norm_Region(0.23, 0.1, 0.53, 0.8).exists(self.Current_Region.Region_Icon, 2)
 
@@ -159,7 +159,7 @@ class Zone_Goal(Goal):
 
         while True:
 
-            Settings.MinSimilarity = 0.7
+            Settings.MinSimilarity = 0.8
             Ore_Deposit = self.S.exists(self.Current_Region.Ore_Deposits, 4)
 
             if Ore_Deposit is None:

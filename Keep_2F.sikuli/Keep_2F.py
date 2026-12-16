@@ -11,7 +11,7 @@ Keep_2F_Regions = [
     Zone_Region(Region_Icon = "Keep_2F_Region_4", Park_Offsets = [-35, 125]),
     Zone_Region(Region_Icon = "Keep_2F_Region_5", Park_Offsets = [50, 55], Ore_Deposits = "Keep_2F_Ore_Deposit_5", Ore_Offsets = [15, 125], Ore_Socket = "Ore_Socket_Keep_2F_4"),
     Zone_Region(Region_Icon = "Keep_2F_Region_6", Park_Offsets = [20, 0]),
-    Zone_Region(Region_Icon = "Keep_2F_Region_7", Park_Offsets = [215, -20], Ore_Deposits = "Keep_2F_Ore_Deposit_7", Ore_Offsets = [180, -20], Ore_Socket = "Ore_Socket_Keep_2F_4"),
+    Zone_Region(Region_Icon = "Keep_2F_Region_7", Park_Offsets = [215, -20], Ore_Deposits = "Keep_2F_Ore_Deposit_5", Ore_Offsets = [180, -20], Ore_Socket = "Ore_Socket_Keep_2F_4"),
     Zone_Region(Region_Icon = "Keep_2F_Region_8", Park_Offsets = [345, -90], Zone_Move = True),
     Zone_Region(Region_Icon = "Keep_2F_Region_9", Park_Offsets = [-95, 55])]
 

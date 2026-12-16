@@ -6,6 +6,13 @@ class Goto_Goal(Goal):
         self.Destination = Destination
         self.At_Location = False
 
+    def Loop(self):
+        self.At_Location = False
+
+        Goal.Loop(self)
+
+        return
+
 
     def At_Location(self, location):
         print("In", location)

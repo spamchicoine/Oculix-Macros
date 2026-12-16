@@ -146,10 +146,14 @@ class Zone_Goal(Goal):
         if Chest_Icon is not None:
             print("Found chest in region", self.Current_Region)
             Chest_Icon.highlight(1)
-            self.Auto_Move(Chest_Icon)
 
-            time.sleep(1)
-            return True
+            Settings.MinSimilarity = 0.95
+            for i in self.MC_Map_Icons:
+                self.MC_Map_Icon = Safe_Exists(Norm_Region(0.23, 0.1, 0.53, 0.8), i)
+
+                if self.MC_Map_Icon is not None:
+                    self.MC_Map_Icon.highlight(1)
+                    return self.Auto_Move(Chest_Icon)
 
         return False
 

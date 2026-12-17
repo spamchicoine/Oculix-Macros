@@ -2,9 +2,11 @@
 Network_Retry = Trigger(icon = "Retry_icon", func = lambda self: click(self.icon), area = Norm_Region(0.3, 0.5, 0.4, 0.2))
 To_Title = Trigger(icon = "To_Title_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.3, 0.5, 0.4, 0.2))
 At_Title = Trigger(icon = "At_Title_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.45, 0.3, 0.1, 0.15))
+To_Store = Trigger(icon = "To_Store", func = lambda self: click(self.icon), area = Norm_Region(0.3, 0.5, 0.4, 0.2))
+Steam_Library = Trigger(icon = "Steam_Library", func = lambda self: click(self.icon), area = Norm_Region(0, 0, 1, 1)) #TODO
 At_Disclaimer = Trigger(icon = "At_Disclaimer_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.35, 0.35, 0.3, 0.23))
 Start_Download = Trigger(icon = "Start_Download_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.43, 0.57, 0.15, 0.1))
-Announcement = Trigger(icon = "Announcement_Icon", func = lambda : click(Location(Norm_X(0.5), Norm_Y(0.94))), area = Norm_Region(0.45, 0.9, 0.1, 0.1))
+Announcement = Trigger(icon = "Announcement_Icon", func = lambda self: click(Location(Norm_X(0.5), Norm_Y(0.94))), area = Norm_Region(0.45, 0.11, 0.1, 0.05))
 Rise_Again = Trigger(icon = "Rise_Again_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.45, 0.47, 0.1, 0.05))
 
 Reversal_Death = Trigger(icon = "Reversal_Death_Icon", func = Goal.Reversal_Death, area =  Norm_Region(0.44, 0.03, 0.1, 0.1))

@@ -5,6 +5,9 @@ At_Title = Trigger(icon = "At_Title_Icon", func = lambda self: click(self.icon),
 At_Disclaimer = Trigger(icon = "At_Disclaimer_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.35, 0.35, 0.3, 0.23))
 Start_Download = Trigger(icon = "Start_Download_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.43, 0.57, 0.15, 0.1))
 Announcement = Trigger(icon = "Announcement_Icon", func = lambda : click(Location(Norm_X(0.5), Norm_Y(0.94))), area = Norm_Region(0.45, 0.9, 0.1, 0.1))
+Rise_Again = Trigger(icon = "Rise_Again_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.45, 0.47, 0.1, 0.05))
+
+Reversal_Death = Trigger(icon = "Reversal_Death_Icon", func = Goal.Reversal_Death, area =  Norm_Region(0.44, 0.03, 0.1, 0.1))
 
 # Generic Zone Triggers
 In_Dungeon = Trigger(icon = "In_Dungeon_Icon", func = Zone_Goal.In_Zone, area = Norm_Region(0.90, 0.22, 0.1, 0.05))

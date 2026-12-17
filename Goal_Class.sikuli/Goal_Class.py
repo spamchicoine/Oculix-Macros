@@ -137,6 +137,10 @@ class Goal(object):
     def Completed_Bounty(self):
         return
 
-    def At_A1():
-        self.Goal_Completed = True
+    def Reversal_Death(self):
+        Settings.MoveMouseDelay = 0
+        screen.click()
+        time.sleep(1.52)
+        screen.click()
+        Settings.MoveMouseDelay = 0.5
         return

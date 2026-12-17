@@ -1,5 +1,5 @@
 # Triggers that are always checked
-Global_Triggers = [Network_Retry, To_Title, At_Title,
+Global_Triggers = [Network_Retry, To_Title, At_Title, Rise_Again,
                     At_Disclaimer, Announcement, Start_Download]
 
 # Premade Goals Trigger Lists

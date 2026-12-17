@@ -9,7 +9,7 @@ Chest_Opener = "MC_Name"
 Disarm_Attempts = 4
 
 Set_Sheli = False
-Sheli_Order = 3
+Sheli_Order = 2
 d = 10
 
 Region_Similarity = 0.85

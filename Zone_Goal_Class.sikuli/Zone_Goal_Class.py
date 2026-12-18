@@ -153,7 +153,8 @@ class Zone_Goal(Goal):
 
                 if self.MC_Map_Icon is not None:
                     self.MC_Map_Icon.highlight(1)
-                    return self.Auto_Move(Chest_Icon)
+                    self.Auto_Move(Chest_Icon)
+                    return True
 
         return False
 

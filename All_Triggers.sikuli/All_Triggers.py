@@ -1,6 +1,8 @@
 # Generic Triggers
 Network_Retry = Trigger(icon = "Retry_icon", func = lambda self: click(self.icon), area = Norm_Region(0.3, 0.5, 0.4, 0.2))
+Pause = Trigger(icon = "Pause_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.3, 0.5, 0.4, 0.2))
 To_Title = Trigger(icon = "To_Title_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.3, 0.5, 0.4, 0.2))
+To_Title_2 = Trigger(icon = "To_Title_2_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.3, 0.5, 0.4, 0.2))
 At_Title = Trigger(icon = "At_Title_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.45, 0.3, 0.1, 0.15))
 To_Store = Trigger(icon = "To_Store", func = lambda self: click(self.icon), area = Norm_Region(0.3, 0.5, 0.4, 0.2))
 Steam_Library = Trigger(icon = "Steam_Library", func = lambda self: click(self.icon), area = Norm_Region(0, 0, 1, 1)) #TODO

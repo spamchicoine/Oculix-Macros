@@ -31,17 +31,15 @@ class Zone_Goal(Goal):
 
         Settings.MinSimilarity = 0.9
         In_Dungeon = False
+        
+        time.sleep(1)
+        self.icon = self.S.exists("In_Dungeon_Icon.png",0)
 
-        for i in range(2):
-            time.sleep(1)
-            self.icon = self.S.exists("In_Dungeon_Icon.png",0)
-
-            if self.icon != None:
-                self.icon.highlight(1)
-                In_Dungeon = self.icon
-            else:
-                In_Dungeon = None
-                break
+        if self.icon != None:
+            self.icon.highlight(1)
+            In_Dungeon = self.icon
+        else:
+            In_Dungeon = None
 
         if In_Dungeon:
             self.Entered_Zone = True
@@ -308,7 +306,6 @@ class Zone_Goal(Goal):
                 jcon = Safe_Exists(Disarms_Left_Region, "1_Disarms_Left", 2)
                 
         if jcon != None:
-            jcon.highlight(1)
 
             s_t = time.time()
             flag = True

@@ -2,7 +2,7 @@
 Global_Triggers = [Network_Retry, To_Title, To_Title_2, At_Title, 
                     Rise_Again, At_Disclaimer, Announcement,
                     Start_Download, To_Store, Steam_Library,
-                    Pause]
+                    Pause, Reversal_Death]
 
 # Premade Goals Trigger Lists
 

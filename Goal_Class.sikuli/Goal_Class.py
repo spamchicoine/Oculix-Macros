@@ -139,8 +139,8 @@ class Goal(object):
 
     def Reversal_Death(self):
         Settings.MoveMouseDelay = 0
-        screen.click()
+        Norm_Region(0.5, 0.5 ,0.1, 0.1).click()
         time.sleep(1.52)
-        screen.click()
+        Norm_Region(0.5, 0.5 ,0.1, 0.1).click()
         Settings.MoveMouseDelay = 0.5
         return

@@ -56,7 +56,7 @@ Inn_Stay = Trigger(icon = "Inn_Stay_Icon", func = Goal.Inn_Menu, area = Norm_Reg
 Inn_Eco_Room = Trigger(icon = "Inn_Eco_Room_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.48, 0.4, 0.15, 0.25))
 OK = Trigger(icon = "OK_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.5, 0.6, 0.1, 0.1))
 Refilled = Trigger(icon = "Refilled_Icon", func = Goal.Staying_Inn, area = Norm_Region(0.35, 0.4, 0.3, 0.3))
-Was_Learned = Trigger(icon = "Was_Learned_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.43, 0.61, 0.1, 0.1))
+Was_Learned = Trigger(icon = "Was_Learned_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.43, 0.61, 0.1, 0.25))
 Close_lvl_up = Trigger(icon = "Close_lvl_up", func = lambda self: click(self.icon), area = Norm_Region(0.04, 0.9, 0.1, 0.1))
 Level_Up_Next = Trigger(icon = "Level_Up_Next_Icon", func = lambda self: click(self.icon), area = Norm_Region(0.04, 0.9, 0.1, 0.1))
 

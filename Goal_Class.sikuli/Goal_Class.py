@@ -24,7 +24,7 @@ class Goal(object):
     def State_Loop(self):
         for trig in (self.Triggers + Global_Triggers):
             Settings.MinSimilarity = 0.8
-            self.icon = Safe_Exists(trig.area, trig.icon)
+            self.icon = Safe_Exists(icon = trig.icon, area = trig.area)
             #self.icon = trig.area.exists(trig.icon,0)
 
             if self.icon is not None:    # Check if scenario is present

@@ -6,10 +6,9 @@ screen = Screen(1)
 m = True
 
 Chest_Opener = "MC_Name"
-Disarm_Attempts = 4
+Disarm_Attempts = 2
 
-Set_Sheli = False
-Sheli_Order = 2
+Action_List = [3, 0, 2]
 d = 10
 
 Region_Similarity = 0.85

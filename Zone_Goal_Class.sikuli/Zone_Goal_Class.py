@@ -1,5 +1,10 @@
 class Zone_Goal(Goal):
 
+    Action_Locations = [Location(Norm_X(0.52), Norm_Y(0.77)),    # Defend
+                        Location(Norm_X(0.43), Norm_Y(0.63)),    # Favorite action 1
+                        Location(Norm_X(0.56), Norm_Y(0.63)),    # Favorite action 2
+                        Location(Norm_X(0.43), Norm_Y(0.69)),    # Favorite action 3
+                        Location(Norm_X(0.56), Norm_Y(0.69))]    # Favorite action 4
 
     def __init__(self, Triggers = None, Regions = None):
         super(Zone_Goal, self).__init__(Triggers)
@@ -11,6 +16,7 @@ class Zone_Goal(Goal):
         self.Current_Region_Icon = None
         self.MC_Map_Icons = ["MC_Map_Icon_0", "MC_Map_Icon_1", "MC_Map_Icon_2", "MC_Map_Icon_3"]
         self.MC_Map_Icon = None
+        self.Action_Index = 0
 
     def Loop(self):
         self.Entered_Zone = False
@@ -93,7 +99,7 @@ class Zone_Goal(Goal):
     def Goto_Park(self):
         Settings.MinSimilarity = 0.95
         for i in self.MC_Map_Icons:
-            self.MC_Map_Icon = Safe_Exists(Norm_Region(0.23, 0.1, 0.53, 0.8), i)
+            self.MC_Map_Icon = Safe_Exists(area = Norm_Region(0.23, 0.1, 0.53, 0.8), icon = i)
 
             if self.MC_Map_Icon is not None:
                 print("Going to park")
@@ -147,7 +153,7 @@ class Zone_Goal(Goal):
 
             Settings.MinSimilarity = 0.95
             for i in self.MC_Map_Icons:
-                self.MC_Map_Icon = Safe_Exists(Norm_Region(0.23, 0.1, 0.53, 0.8), i)
+                self.MC_Map_Icon = Safe_Exists(area = Norm_Region(0.23, 0.1, 0.53, 0.8), icon = i)
 
                 if self.MC_Map_Icon is not None:
                     self.MC_Map_Icon.highlight(1)
@@ -242,18 +248,18 @@ class Zone_Goal(Goal):
         disarm = m*self.S.x + 1110
 
  
-        icon = Safe_Exists(Disarms_Left_Region, "4_Disarms_Left", 2)
+        icon = Safe_Exists(area = Disarms_Left_Region, icon = "4_Disarms_Left", t = 2)
         if icon is None:
-            icon = Safe_Exists(Disarms_Left_Region, "3_Disarms_Left", 2)
+            icon = Safe_Exists(area = Disarms_Left_Region, icon = "3_Disarms_Left", t = 2)
             if icon is None:
-                    icon = Safe_Exists(Disarms_Left_Region, "2_Disarms_Left", 2)
+                    icon = Safe_Exists(area = Disarms_Left_Region, icon = "2_Disarms_Left", t = 2)
                     
         if icon != None:
 
             s_t = time.time()
             flag = True
             while flag:
-                Disarm_Marker = Safe_Exists(Disarm_Region, "Disarm_Marker",0)
+                Disarm_Marker = Safe_Exists(icon = "Disarm_Marker", area = Disarm_Region, t = 0)
                 if Disarm_Marker:
                     print(Disarm_Marker)
                     
@@ -268,7 +274,7 @@ class Zone_Goal(Goal):
 
             flag = True
             while flag:
-                Disarm_Marker = Safe_Exists(Disarm_Region, "Disarm_Marker",0)
+                Disarm_Marker = Safe_Exists(area = Disarm_Region, icon = "Disarm_Marker", t = 0)
                 if Disarm_Marker:
                     print(Disarm_Marker)
                     
@@ -280,11 +286,11 @@ class Zone_Goal(Goal):
 
                         flag =  False
 
-                        icon = Safe_Exists(Disarms_Left_Region, "3_Disarms_Left",2)
+                        icon = Safe_Exists(area = Disarms_Left_Region, icon =  str(Disarm_Attempts - 1)+"_Disarms_Left", t = 2)
                         if icon is None:
                             return
 
-                        Disarm_Marker = Safe_Exists(Disarm_Region, "Disarm_Marker",1)
+                        Disarm_Marker = Safe_Exists(area = Disarm_Region, icon = "Disarm_Marker", t = 1)
 
                         if Disarm_Marker != None:
                             Stop_Gap = Disarm_Marker.x - ncenter
@@ -299,18 +305,18 @@ class Zone_Goal(Goal):
                     print("Disarm timeout")
                     flag = False
                     
-        jcon = Safe_Exists(Disarms_Left_Region, "3_Disarms_Left",2)
+        jcon = Safe_Exists(area = Disarms_Left_Region, icon = "3_Disarms_Left", t = 2)
         if jcon is None:
-            jcon = Safe_Exists(Disarms_Left_Region, "2_Disarms_Left",2)
+            jcon = Safe_Exists(area = Disarms_Left_Region, icon = "2_Disarms_Left", t = 2)
             if jcon is None:
-                jcon = Safe_Exists(Disarms_Left_Region, "1_Disarms_Left", 2)
+                jcon = Safe_Exists(area = Disarms_Left_Region, icon = "1_Disarms_Left", t = 2)
                 
         if jcon != None:
 
             s_t = time.time()
             flag = True
             while flag:
-                Disarm_Marker = Safe_Exists(Disarm_Region, "Disarm_Marker",0)
+                Disarm_Marker = Safe_Exists(area = Disarm_Region, icon = "Disarm_Marker", t = 0)
                 if Disarm_Marker:
                     print(Disarm_Marker)
                     
@@ -325,7 +331,7 @@ class Zone_Goal(Goal):
             s_t = time.time()
             flag = True
             while flag:
-                Disarm_Marker = Safe_Exists(Disarm_Region, "Disarm_Marker",0)
+                Disarm_Marker = Safe_Exists(area = Disarm_Region, icon = "Disarm_Marker", t = 0)
                 if Disarm_Marker:
                     print(Disarm_Marker)
                     
@@ -344,27 +350,31 @@ class Zone_Goal(Goal):
         return
 
     def Enable_Auto_Battle(self):
-        global Set_Sheli
-        global Sheli_Order
+        global Action_List
 
-        print("Enabling Auto Battle")
-
-        self.S.click(Location(m*self.S.x + 690, m*self.S.y + 750))
-        time.sleep(2)
-
-        for i in range(1,Sheli_Order):
-            self.icon.click()
-            time.sleep(2)
-
-        self.S.click(Location(m*self.S.x + 1100, m*self.S.y + 680))
-        time.sleep(2)
-        self.S.click(Location(m*self.S.x + 1000, m*self.S.y + 1025))
-        time.sleep(0.2)
-        self.S.click(Location(m*self.S.x + 1250, m*self.S.y + 750))
-        time.sleep(1)
-
-
+        if self.Action_Index == 0:
+            screen.click(Location(Norm_X(0.36), Norm_Y(0.69)))    # 2x Speed
+        
+        Starting_Action = self.Action_Index
+        for a in range(Starting_Action, len(Action_List)):
+            
+            icon = Safe_Exists(icon = "Defend_Icon", area = Norm_Region(0.47, 0.72, 0.1, 0.1), t=10)
+            if icon is not None:
+                print("Action",a)
+                icon.highlight(1)
+                self.Action_Index = a
+                screen.click(self.Action_Locations[Action_List[a]])
+                
+                icon = Safe_Exists(icon = "OK_Icon", area = Norm_Region(0.5, 0.93, 0.1, 0.06), t=5)
+                if icon is not None:
+                    print("Ok Action")
+                    icon.highlight(1)
+                    icon.click()
+                
+        screen.click(Location(Norm_X(0.64), Norm_Y(0.69)))    # Auto battle icon
+        self.Action_Index = 0
         return
+            
 
     def Zone_Menu(self):
         print("At Zone Menu")

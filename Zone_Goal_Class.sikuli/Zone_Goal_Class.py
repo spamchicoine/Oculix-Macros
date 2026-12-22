@@ -17,6 +17,7 @@ class Zone_Goal(Goal):
         self.MC_Map_Icons = ["MC_Map_Icon_0", "MC_Map_Icon_1", "MC_Map_Icon_2", "MC_Map_Icon_3"]
         self.MC_Map_Icon = None
         self.Action_Index = 0
+        self.Stop_Distance = 0
 
     def Loop(self):
         self.Entered_Zone = False
@@ -239,113 +240,116 @@ class Zone_Goal(Goal):
         Settings.WaitScanRate = 30
         Settings.MinSimilarity = 0.9
         Settings.MoveMouseDelay = 0
+        
         global Stop_Distance
-        Disarms_Left_Region = Region(m*self.S.x + 685, 160 - 100*m, 40, 40)
-        Disarm_Region = Region(m*self.S.x + 650, 55 - 100*m, 632, 70)
+        global Disarm_Attempts
+
+        Disarms_Left_Region = Norm_Region(0.357, 0.15, 0.02, 0.04)
+        Disarm_Region = Norm_Region(0.34, 0.05, 0.32, 0.07)
         left = m*self.S.x + 670
         right = m*self.S.x + 1245
         center = m*self.S.x + 960
         disarm = m*self.S.x + 1110
 
- 
-        icon = Safe_Exists(area = Disarms_Left_Region, icon = "4_Disarms_Left", t = 2)
-        if icon is None:
-            icon = Safe_Exists(area = Disarms_Left_Region, icon = "3_Disarms_Left", t = 2)
-            if icon is None:
-                    icon = Safe_Exists(area = Disarms_Left_Region, icon = "2_Disarms_Left", t = 2)
-                    
-        if icon != None:
-
-            s_t = time.time()
-            flag = True
-            while flag:
-                Disarm_Marker = Safe_Exists(icon = "Disarm_Marker", area = Disarm_Region, t = 0)
-                if Disarm_Marker:
-                    print(Disarm_Marker)
-                    
-                    if Disarm_Marker.x <= left:
-                        print("At left", Disarm_Marker.x)
-                        flag = False
-
-                if (time.time() - s_t) > 10:
-                    print("Disarm timeout")
-                    flag = False
-
-
-            flag = True
-            while flag:
-                Disarm_Marker = Safe_Exists(area = Disarm_Region, icon = "Disarm_Marker", t = 0)
-                if Disarm_Marker:
-                    print(Disarm_Marker)
-                    
-                    if Disarm_Marker.x >= center:
-                        self.S.click(Location(950 + m*self.S.x, 650 - 100*m))
-
-                        ncenter = Disarm_Marker.x
-                        print("At center", ncenter)
-
-                        flag =  False
-
-                        icon = Safe_Exists(area = Disarms_Left_Region, icon =  str(Disarm_Attempts - 1)+"_Disarms_Left", t = 2)
-                        if icon is None:
-                            return
-
-                        Disarm_Marker = Safe_Exists(area = Disarm_Region, icon = "Disarm_Marker", t = 1)
-
-                        if Disarm_Marker != None:
-                            Stop_Gap = Disarm_Marker.x - ncenter
-                            Stop_Distance = (disarm - Stop_Gap)# - (Stop_Gap/3)
-                            print("Stop_Distance:", Stop_Distance, "Stop_Gap:", Stop_Gap)
-
-                        else:
-                            print("Stopped Marker not found")
-
-
-                if (time.time() - s_t) > 10:
-                    print("Disarm timeout")
-                    flag = False
-                    
-        jcon = Safe_Exists(area = Disarms_Left_Region, icon = "3_Disarms_Left", t = 2)
-        if jcon is None:
-            jcon = Safe_Exists(area = Disarms_Left_Region, icon = "2_Disarms_Left", t = 2)
-            if jcon is None:
-                jcon = Safe_Exists(area = Disarms_Left_Region, icon = "1_Disarms_Left", t = 2)
+        for i in range(Disarm_Attempts, 0, -1):
+            icon = Safe_Exists(area = Disarms_Left_Region, icon = str(i)+"_Disarms_Left", t = 2)
+            
+            if icon is not None:
+                icon.highlight(1)
                 
-        if jcon != None:
+                if self.Stop_Distance is 0:
 
-            s_t = time.time()
-            flag = True
-            while flag:
-                Disarm_Marker = Safe_Exists(area = Disarm_Region, icon = "Disarm_Marker", t = 0)
-                if Disarm_Marker:
-                    print(Disarm_Marker)
+                    s_t = time.time()
+                    flag = True
+                    while flag:
+                        Disarm_Marker = Safe_Exists(icon = "Disarm_Marker", area = Disarm_Region, t = 0)
+                        if Disarm_Marker:
+                            print(Disarm_Marker)
+                            
+                            if Disarm_Marker.x <= left:
+                                print("At left", Disarm_Marker.x)
+                                flag = False
+        
+                        if (time.time() - s_t) > 10:
+                            print("Disarm timeout")
+                            flag = False
+    
+                    s_t = time.time()
+                    flag = True
+                    while flag:
+                        Disarm_Marker = Safe_Exists(area = Disarm_Region, icon = "Disarm_Marker", t = 0)
+                        if Disarm_Marker:
+                            print(Disarm_Marker)
+                            
+                            if Disarm_Marker.x >= center:
+                                self.S.click(Location(950 + m*self.S.x, 650 - 100*m))
+        
+                                ncenter = Disarm_Marker.x
+                                print("At center", ncenter)
+        
+                                flag =  False
+        
+                                icon = Safe_Exists(area = Disarms_Left_Region, icon =  str(Disarm_Attempts - 1)+"_Disarms_Left", t = 2)
+                                if icon is None:
+                                    return
+        
+                                Disarm_Marker = Safe_Exists(area = Disarm_Region, icon = "Disarm_Marker", t = 1)
+        
+                                if Disarm_Marker != None:
+                                    Stop_Gap = Disarm_Marker.x - ncenter
+                                    Stop_Distance = (disarm - Stop_Gap)# - (Stop_Gap/3)
+                                    print("Stop_Distance:", Stop_Distance, "Stop_Gap:", Stop_Gap)
+        
+                                else:
+                                    print("Stopped Marker not found")
+
+
+                        if (time.time() - s_t) > 10:
+                            print("Disarm timeout")
+                            flag = False
                     
-                    if Disarm_Marker.x <= left:
-                        print("At left", Disarm_Marker.x)
-                        flag = False
+                for i in range(Disarm_Attempts, 0, -1):
+                    print("here")
+                    icon = Safe_Exists(area = Disarms_Left_Region, icon = str(i)+"_Disarms_Left", t = 2)                
+                    if icon is not None:
+                        icon.highlight(1)
+            
+                        s_t = time.time()
+                        flag = True
+                        while flag:
+                            Disarm_Marker = Safe_Exists(area = Disarm_Region, icon = "Disarm_Marker", t = 0)
+                            if Disarm_Marker:
+                                print(Disarm_Marker)
+                                
+                                if Disarm_Marker.x <= left:
+                                    print("At left", Disarm_Marker.x)
+                                    flag = False
+            
+                            if (time.time() - s_t) > 10:
+                                print("Disarm timeout")
+                                flag = False
 
-                if (time.time() - s_t) > 10:
-                    print("Disarm timeout")
-                    flag = False
-
-            s_t = time.time()
-            flag = True
-            while flag:
-                Disarm_Marker = Safe_Exists(area = Disarm_Region, icon = "Disarm_Marker", t = 0)
-                if Disarm_Marker:
-                    print(Disarm_Marker)
-                    
-                    if Disarm_Marker.x >= Stop_Distance:
-                        self.S.click(Location(950 + m*self.S.x, 650 - 100*m))
-                        print("At stop point", Disarm_Marker.x)
-                        flag =  False
-
-                if (time.time() - s_t) > 10:
-                    print("Disarm timeout")
-                    flag = False
+                        s_t = time.time()
+                        flag = True
+                        while flag:
+                            Disarm_Marker = Safe_Exists(area = Disarm_Region, icon = "Disarm_Marker", t = 0)
+                            if Disarm_Marker:
+                                print(Disarm_Marker)
+                                
+                                if Disarm_Marker.x >= Stop_Distance:
+                                    self.S.click(Location(950 + m*self.S.x, 650 - 100*m))
+                                    print("At stop point", Disarm_Marker.x)
+                                    flag =  False
+            
+                            if (time.time() - s_t) > 10:
+                                print("Disarm timeout")
+                                flag = False
+                break
 
         Settings.WaitScanRate = 3
         Settings.MoveMouseDelay = 0.3
+
+        self.Stop_Distance = 0
 
         return
 

@@ -29,7 +29,7 @@ Keep_2F = Trigger(icon = "Keep_2F_Icon", func = Zone_Goal.Zone_Menu, area = Norm
 
 You_Received = Trigger(icon = "You_Received", func = Zone_Goal.Check_Received, area = Norm_Region(0.35, 0.45, 0.2, 0.1))
 
-AW_B1F_Entrance = Trigger(icon = "AW_B1F_Entrance", func = Zone_Goal.Zone_Menu, area = Norm_Region(0.45, 0.53, 0.25, 0.1))
+AW_B1F_Entrance = Trigger(icon = "AW_B1F_Entrance", func = Zone_Goal.Zone_Menu, area = Norm_Region(0.5, 0.45, 0.15, 0.15))
 B7F = Trigger(icon = "B7F_Icon", func = Zone_Goal.Zone_Menu, area = Norm_Region(0.51, 0.49, 0.13, 0.06))
 
 # Generic Goto Triggers

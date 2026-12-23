@@ -3,7 +3,7 @@ Alabaster_B1F_Triggers = [In_Dungeon, Map_Open, Open_Chest,
                           Defend]
 
 Alabaster_B1F_Regions = [
-    Zone_Region(Region_Icon = "Alabaster_B1F_Region_0", Park_Offsets = [-35, -180]),
+    Zone_Region(Region_Icon = "Alabaster_B1F_Region_0", Park_Offsets = [-110, -75]),
     Zone_Region(Region_Icon = "Alabaster_B1F_Region_1", Park_Offsets = [-145, 35]),
     Zone_Region(Region_Icon = "Alabaster_B1F_Region_2", Park_Offsets = [-55, -90]),
     Zone_Region(Region_Icon = "Alabaster_B1F_Region_3", Park_Offsets = [85, -60]),

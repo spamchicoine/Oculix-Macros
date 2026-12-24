@@ -8,7 +8,7 @@ m = True
 Chest_Opener = "MC_Name"
 Disarm_Attempts = 2
 
-Action_List = [3, 0, 0, 2]
+Action_List = [0, 2]
 d = 10
 
 Region_Similarity = 0.85

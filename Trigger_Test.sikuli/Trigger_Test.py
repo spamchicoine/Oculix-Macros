@@ -6,11 +6,11 @@ Settings.MoveMouseDelay = 0.5
 
 reggy = screen
 
-icon = reggy.exists("Alabaster_B1F_Region_4", 0)
-icon.highlight(1)
+icon = reggy.exists("World_Map_Icon", 0)
+icon.highlight(True)
 
-Offset = [-15, -90]
-screen.click(Location(icon.getCenter().x + Offset[0], icon.getCenter().y + Offset[1]))
+#Offset = [-15, -90]
+#screen.click(Location(icon.getCenter().x + Offset[0], icon.getCenter().y + Offset[1]))
 
 #Norm_Coords = Get_Norm_Region(icon)
 

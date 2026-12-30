@@ -4,6 +4,7 @@ import time
 # Globals
 screen = Screen(1)
 m = True
+Highlights = False
 
 Chest_Opener = "MC_Name"
 Disarm_Attempts = 2

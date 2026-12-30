@@ -43,7 +43,7 @@ class Zone_Goal(Goal):
         self.icon = self.S.exists("In_Dungeon_Icon.png",0)
 
         if self.icon != None:
-            self.icon.highlight(1)
+            self.icon.highlight(Highlights)
             In_Dungeon = self.icon
         else:
             In_Dungeon = None
@@ -76,7 +76,7 @@ class Zone_Goal(Goal):
         self.Current_Region_Icon = Norm_Region(0.23, 0.1, 0.53, 0.8).exists(self.Current_Region.Region_Icon, 2)
 
         if self.Current_Region_Icon is not None:
-            self.Current_Region_Icon.highlight(1)
+            self.Current_Region_Icon.highlight(Highlights)
 
             print("Checking for chests in region", self.Current_Region.Region_Icon)
 
@@ -104,7 +104,7 @@ class Zone_Goal(Goal):
 
             if self.MC_Map_Icon is not None:
                 print("Going to park")
-                self.MC_Map_Icon.highlight(1)
+                self.MC_Map_Icon.highlight(Highlights)
                 return self.Auto_Move(self.Current_Region_Icon, self.Current_Region.Park_Offsets)
 
         return False
@@ -150,14 +150,14 @@ class Zone_Goal(Goal):
 
         if Chest_Icon is not None:
             print("Found chest in region", self.Current_Region)
-            Chest_Icon.highlight(1)
+            Chest_Icon.highlight(Highlights)
 
             Settings.MinSimilarity = 0.95
             for i in self.MC_Map_Icons:
                 self.MC_Map_Icon = Safe_Exists(area = Norm_Region(0.23, 0.1, 0.53, 0.8), icon = i)
 
                 if self.MC_Map_Icon is not None:
-                    self.MC_Map_Icon.highlight(1)
+                    self.MC_Map_Icon.highlight(Highlights)
                     self.Auto_Move(Chest_Icon)
                     return True
 
@@ -177,14 +177,14 @@ class Zone_Goal(Goal):
                 Settings.MinSimilarity = 0.8
                 Ore_Socket = self.S.exists(self.Current_Region.Ore_Socket,d)
                 if Ore_Socket != None:
-                    Ore_Socket.highlight(1)
+                    Ore_Socket.highlight(Highlights)
                     print("Ore Socket Detected")
                     Deposit_Cleared = True
 
                 break
 
             else:
-                Ore_Deposit.highlight(1)
+                Ore_Deposit.highlight(Highlights)
                 self.S.click(self.S.getCenter())
                 self.icon = self.S.exists("You_Received.png",d)
                 if self.icon != None:
@@ -195,7 +195,7 @@ class Zone_Goal(Goal):
     def Check_Received(self):
         print("Checking received")
 
-        self.icon.highlight(1).click()
+        self.icon.highlight(Highlights).click()
         self.icon = self.S.exists("Pickaxe_Broken.png",3)
         if self.icon != None:
             time.sleep(3)
@@ -209,7 +209,7 @@ class Zone_Goal(Goal):
 
         self.icon = self.S.exists("Open_Chest_Icon.png",d*4)
         if self.icon != None:
-            self.icon.highlight(1).click()
+            self.icon.highlight(Highlights).click()
             print("Found Chest")
 
         return
@@ -218,16 +218,16 @@ class Zone_Goal(Goal):
         print("Clearing Chest Fear")
 
         Settings.MinSimilarity = 0.9
-        self.Afraid_of_Traps_icon.highlight(1)
-        self.S.wait("MC_icon.png", d).highlight(1).click()    # Open MC char menu
-        Paid_Gem_icon = s.wait("Paid_Gem_icon.png",d).highlight(1)    # Wait for menu to load
+        self.Afraid_of_Traps_icon.highlight(Highlights)
+        self.S.wait("MC_icon.png", d).highlight(Highlights).click()    # Open MC char menu
+        Paid_Gem_icon = s.wait("Paid_Gem_icon.png",d).highlight(Highlights)    # Wait for menu to load
         self.S.click(Location(Paid_Gem_icon.x + 520, Paid_Gem_icon.y + 450))    # Open inventory
         Treasure_Fever = s.exists("Treasure_Fever.png",d)    # Check if we have a treasure fever
 
         if Treasure_Fever != None:
-            Treasure_Fever.highlight(1).click()
-            self.S.wait("MC_icon.png",d).highlight(1).click()
-            self.S.wait("Item_List_icon.png",d).highlight(1)
+            Treasure_Fever.highlight(Highlights).click()
+            self.S.wait("MC_icon.png",d).highlight(Highlights).click()
+            self.S.wait("Item_List_icon.png",d).highlight(Highlights)
             self.S.click(Location(Paid_Gem_icon.x + 30, Paid_Gem_icon.y + 450))    # Close MC char menu
 
         Settings.MinSimilarity = 0.8
@@ -255,7 +255,6 @@ class Zone_Goal(Goal):
             icon = Safe_Exists(area = Disarms_Left_Region, icon = str(i)+"_Disarms_Left", t = 2)
             
             if icon is not None:
-                icon.highlight(1)
                 
                 if self.Stop_Distance is 0:
 
@@ -312,7 +311,6 @@ class Zone_Goal(Goal):
                     print("here")
                     icon = Safe_Exists(area = Disarms_Left_Region, icon = str(i)+"_Disarms_Left", t = 2)                
                     if icon is not None:
-                        icon.highlight(1)
             
                         s_t = time.time()
                         flag = True
@@ -365,14 +363,14 @@ class Zone_Goal(Goal):
             icon = Safe_Exists(icon = "Defend_Icon", area = Norm_Region(0.47, 0.72, 0.1, 0.1), t=10)
             if icon is not None:
                 print("Action",a)
-                icon.highlight(1)
+                icon.highlight(Highlights)
                 self.Action_Index = a
                 screen.click(self.Action_Locations[Action_List[a]])
                 
                 icon = Safe_Exists(icon = "OK_Icon", area = Norm_Region(0.5, 0.93, 0.1, 0.06), t=5)
                 if icon is not None:
                     print("Ok Action")
-                    icon.highlight(1)
+                    icon.highlight(Highlights)
                     icon.click()
                 
         screen.click(Location(Norm_X(0.64), Norm_Y(0.69)))    # Auto battle icon
@@ -388,7 +386,8 @@ class Zone_Goal(Goal):
             print("Exited Zone")
 
         else:
-            self.icon.highlight(1).click()
+            self.icon.highlight(Highlights)
+            self.icon.click()
             print("Entering Zone")
 
         return

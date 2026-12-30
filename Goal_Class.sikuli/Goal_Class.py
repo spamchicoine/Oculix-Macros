@@ -28,7 +28,8 @@ class Goal(object):
             #self.icon = trig.area.exists(trig.icon,0)
 
             if self.icon is not None:    # Check if scenario is present
-                self.icon.highlight(1)
+                print(Highlights)
+                self.icon.highlight(Highlights)
                 print("Found", trig.icon)
 
                 trig.func(self)
@@ -45,7 +46,7 @@ class Goal(object):
 
         self.icon = Norm_Region(0.3, 0.5, 0.4, 0.2).exists("Retry_icon.png",1)
         while self.icon != None:
-            self.icon.highlight(1).click()
+            self.icon.highlight(Highlights).click()
             time.sleep(2)
             self.icon = self.S.exists("Retry_icon.png", 1)
 
@@ -70,11 +71,11 @@ class Goal(object):
             print("Exit Inn Menu")
             self.icon = Norm_Region(0.53, 0.45, 0.15, 0.25).exists("Inn_Exit_icon.png", 2)
             if self.icon is not None:
-                self.icon.highlight(1).click()
+                self.icon.highlight(Highlights).click()
 
         else:
             print("Staying Inn")
-            self.icon.highlight(1).click()
+            self.icon.highlight(Highlights).click()
 
         return
 

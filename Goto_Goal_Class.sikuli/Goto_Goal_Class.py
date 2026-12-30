@@ -35,7 +35,7 @@ class Goto_Goal(Goal):
         if self.icon is not None:
             print("Found world map target")
             self.At_Location = True
-            self.icon.highlight(1).click()
+            self.icon.highlight(Highlights).click()
 
         else:
             print("Exiting World Map")

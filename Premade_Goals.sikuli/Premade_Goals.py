@@ -2,7 +2,8 @@
 Global_Triggers = [Network_Retry, To_Title, To_Title_2, At_Title, 
                     Rise_Again, At_Disclaimer, Announcement,
                     Start_Download, To_Store, Steam_Library,
-                    Pause, Reversal_Death]
+                    Pause, Reversal_Death, Wizardry_Play,
+                    Wizardry_Library]
 
 # Premade Goals Trigger Lists
 

@@ -17,18 +17,18 @@ class Goal(object):
         while not self.Goal_Completed:    # Iterate over possible scenarios and respond accordingly with the respective function
             self.State_Loop()
 
-        print(self, "Goal Completed")
+        print("Goal Completed")
 
         return
 
     def State_Loop(self):
         for trig in (self.Triggers + Global_Triggers):
             Settings.MinSimilarity = 0.8
+            s_t = time.time()
             self.icon = Safe_Exists(icon = trig.icon, area = trig.area)
-            #self.icon = trig.area.exists(trig.icon,0)
+            print(trig.icon, time.time() - s_t)
 
             if self.icon is not None:    # Check if scenario is present
-                print(Highlights)
                 self.icon.highlight(Highlights)
                 print("Found", trig.icon)
 

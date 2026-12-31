@@ -94,7 +94,6 @@ class Zone_Goal(Goal):
                 print("Region", self.Current_Region.Region_Icon, "Clear")
                 self.Region_Clear = True
         
-
         return
 
     def Goto_Park(self):
